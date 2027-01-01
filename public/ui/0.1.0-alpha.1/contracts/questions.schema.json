@@ -1,0 +1,254 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/questions.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "questions",
+  "description": "Questions for practice with their answers, and the lines of the file that could not be read.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "questions",
+    "errors"
+  ],
+  "properties": {
+    "schema": {
+      "const": "questions/1"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "title",
+              "text",
+              "category",
+              "explanation",
+              "line",
+              "answers"
+            ],
+            "properties": {
+              "kind": {
+                "const": "choice"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string"
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "answers": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "right",
+                    "feedback"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "right": {
+                      "type": "boolean"
+                    },
+                    "feedback": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "title",
+              "text",
+              "category",
+              "explanation",
+              "line",
+              "right",
+              "feedbackRight",
+              "feedbackWrong"
+            ],
+            "properties": {
+              "kind": {
+                "const": "true-false"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string"
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "right": {
+                "type": "boolean"
+              },
+              "feedbackRight": {
+                "type": "string"
+              },
+              "feedbackWrong": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "title",
+              "text",
+              "category",
+              "explanation",
+              "line",
+              "min",
+              "max",
+              "feedback"
+            ],
+            "properties": {
+              "kind": {
+                "const": "number"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string"
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "feedback": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "title",
+              "text",
+              "category",
+              "explanation",
+              "line",
+              "answers"
+            ],
+            "properties": {
+              "kind": {
+                "const": "text"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string"
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "answers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "feedback"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "feedback": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line",
+          "message"
+        ],
+        "properties": {
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/assessment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assessment",
+  "description": "Questions, the right answers, and how many points are enough.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "summary",
+    "pass",
+    "questions"
+  ],
+  "properties": {
+    "contract": {
+      "const": "assessment/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "pass": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "question",
+          "points"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "kind": {
+            "enum": [
+              "choice",
+              "several",
+              "text"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "minItems": 2,
+            "maxItems": 10
+          },
+          "right": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    }
+  }
+}

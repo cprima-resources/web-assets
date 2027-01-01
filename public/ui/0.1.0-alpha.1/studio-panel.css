@@ -1,0 +1,107 @@
+/* The layout studio-panel: a narrow, tall web view inside UiPath Studio. Load this file and studio-panel.js, and nothing else:
+   the panel has colours, typefaces and sizes of its own, asks for no other file, and works with a strict content policy.
+
+   It carries the brand in one place, the bar at the top in solarized-orange. Below it everything is quiet. There is no width
+   switcher and no typeface of the brand: the host decides the width, and text has to look like the text beside it.
+
+   <html data-layout="studio-panel" data-scheme="light">   light, dark, contrast (high contrast, dark), contrast-light */
+[data-layout="studio-panel"] {
+  color-scheme: light;
+  --panel-ground: #fdf6e3;   /* solarized-base3 */
+  --panel-raised: #eee8d5;   /* solarized-base2 */
+  --panel-text: #073642;     /* solarized-base02 */
+  --panel-strong: #002b36;   /* solarized-base03 */
+  --panel-quiet: #4f646b;    /* solarized-base01 reaches only 4.39 to 1 on the raised ground */
+  --panel-line: #93a1a1;     /* solarized-base1 */
+  --panel-link: #1d5f95;     /* solarized-blue reaches only 3.41 to 1 */
+  --panel-error: #b3261f;    /* solarized-red reaches only 4.29 to 1 */
+  --panel-warning: #7a5c00;  /* solarized-yellow reaches only 2.98 to 1 */
+  --panel-good: #556200;     /* solarized-green reaches only 2.97 to 1 */
+  --panel-bar: #cb4b16;      /* solarized-orange */
+  --panel-on-bar: #ffffff;   /* 4.60 to 1; solarized-base3 reaches 4.27 and is for large bold text only */
+  --panel-bar-line: transparent;
+  --panel-control: #586e75;  /* solarized-base01: the edge of something that can be used */
+}
+[data-layout="studio-panel"][data-scheme="dark"] {
+  color-scheme: dark;
+  --panel-ground: #002b36; --panel-raised: #073642; --panel-text: #a5b1b1; --panel-strong: #eee8d5; --panel-quiet: #93a1a1; --panel-line: #586e75;
+  --panel-link: #6cb4ea; --panel-error: #ff8f86; --panel-warning: #d9ab1f; --panel-good: #a9bd1c; --panel-control: #839496;
+}
+[data-layout="studio-panel"][data-scheme="contrast"] {
+  color-scheme: dark;
+  --panel-ground: #000000; --panel-raised: #000000; --panel-text: #ffffff; --panel-strong: #ffffff; --panel-quiet: #ffffff; --panel-line: #ffffff;
+  --panel-link: #8fd0ff; --panel-error: #ffa199; --panel-warning: #ffd75e; --panel-good: #c9e04a; --panel-control: #ffffff;
+  --panel-bar: #000000; --panel-bar-line: #cb4b16;
+}
+[data-layout="studio-panel"][data-scheme="contrast-light"] {
+  --panel-ground: #ffffff; --panel-raised: #ffffff; --panel-text: #000000; --panel-strong: #000000; --panel-quiet: #000000; --panel-line: #000000;
+  --panel-link: #003f7d; --panel-error: #8c0f0a; --panel-warning: #5c4400; --panel-good: #3c4600; --panel-control: #000000;
+  --panel-bar: #ffffff; --panel-on-bar: #000000; --panel-bar-line: #cb4b16;
+}
+
+[data-layout="studio-panel"], [data-layout="studio-panel"] body { height: 100%; margin: 0; }
+[data-layout="studio-panel"] body { background: var(--panel-ground); color: var(--panel-text); font: 13px/18px "Segoe UI", system-ui, sans-serif; }
+[data-layout="studio-panel"] *, [data-layout="studio-panel"] *::before { box-sizing: border-box; }
+[data-layout="studio-panel"] [hidden] { display: none !important; }
+[data-layout="studio-panel"] :focus-visible { outline: 2px solid var(--panel-link); outline-offset: 1px; }
+
+/* One column, as high as the window. Only the middle scrolls. */
+studio-panel { display: flex; flex-direction: column; height: 100vh; min-width: 0; overflow: hidden; }
+studio-panel > * { flex: none; min-width: 0; }
+
+studio-panel .panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 6px 6px 6px 12px; border-bottom: 2px solid var(--panel-bar-line); background: var(--panel-bar); color: var(--panel-on-bar); }
+studio-panel .panel-bar h1 { min-width: 0; margin: 0; overflow: hidden; color: inherit; font-size: 16px; font-weight: 600; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+studio-panel .panel-bar :focus-visible { outline-color: currentcolor; outline-offset: -2px; }
+studio-panel .panel-actions { display: flex; flex: none; gap: 4px; }
+
+studio-panel button { min-width: 24px; min-height: 24px; padding: 2px 10px; border: 1px solid var(--panel-control); border-radius: 2px; background: var(--panel-raised); color: var(--panel-strong); font: inherit; cursor: pointer; }
+studio-panel button:hover { text-decoration: underline; }
+studio-panel .panel-bar button { border-color: transparent; background: transparent; color: inherit; }
+studio-panel .panel-bar button:hover { border-color: currentcolor; text-decoration: none; }
+studio-panel .panel-quiet { border-color: transparent; background: transparent; color: var(--panel-link); }
+
+/* Only a read that failed has this strip. Empty, it takes no room. */
+studio-panel .panel-problem { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 6px 8px 6px 12px; border-left: 4px solid var(--panel-error); border-bottom: 1px solid var(--panel-line); background: var(--panel-raised); color: var(--panel-strong); }
+studio-panel .panel-problem > span { flex: 1 1 10rem; overflow-wrap: anywhere; }
+
+studio-panel .panel-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 8px 12px 16px; overflow-wrap: anywhere; }
+studio-panel .panel-summary { margin: 2px 0 8px; color: var(--panel-strong); font-size: 14px; font-weight: 600; line-height: 20px; }
+studio-panel .panel-empty { margin: 16px 0; color: var(--panel-quiet); }
+
+/* Between the content and the lower edge; never more than 30 % of the window. */
+studio-panel .panel-messages { max-height: 30vh; overflow: auto; border-top: 1px solid var(--panel-line); }
+studio-panel .panel-message { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 12px; border-left: 4px solid var(--panel-link); overflow-wrap: anywhere; }
+studio-panel .panel-message + .panel-message { border-top: 1px solid var(--panel-line); }
+studio-panel .panel-message[data-kind="warning"] { border-left-color: var(--panel-warning); }
+studio-panel .panel-message[data-kind="error"] { border-left-color: var(--panel-error); }
+studio-panel .panel-message p { margin: 0; }
+studio-panel .panel-message strong { color: var(--panel-strong); }
+
+studio-panel .panel-foot { padding: 4px 12px 6px; border-top: 1px solid var(--panel-line); background: var(--panel-raised); color: var(--panel-quiet); font-size: 12px; line-height: 16px; }
+studio-panel .panel-foot-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -10px; }
+studio-panel .panel-foot-actions:empty { display: none; }
+/* What goes on may be cut, its full text is the tooltip. Version and supported versions are never cut: a narrow panel puts them on a line of their own. */
+studio-panel .panel-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+studio-panel .panel-state { flex: 1 1 8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+studio-panel .panel-version { flex: none; max-width: 100%; }
+
+/* ---- what may stand in the content: one column, lines and indentation instead of boxes ---- */
+studio-panel :is(section, .panel-group) { padding: 8px 0 10px; border-bottom: 1px solid var(--panel-line); }
+studio-panel h2 { margin: 0 0 6px; color: var(--panel-quiet); font-size: 13px; font-weight: 600; line-height: 18px; }
+studio-panel .panel-field { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+studio-panel :is(input:not([type="checkbox"]), select) { min-width: 0; min-height: 26px; padding: 2px 6px; border: 1px solid var(--panel-control); border-radius: 2px; background: var(--panel-ground); color: var(--panel-strong); font: inherit; }
+studio-panel .panel-field > :is(input, select) { flex: 1 1 auto; }
+studio-panel .panel-list { margin: 0; padding: 0; list-style: none; }
+studio-panel .panel-list > li { padding: 6px 0; border-bottom: 1px solid var(--panel-line); }
+studio-panel .panel-list p { margin: 2px 0 0; }
+studio-panel .panel-where { color: var(--panel-quiet); font-size: 12px; line-height: 16px; }
+studio-panel .panel-sign { font-weight: 700; }
+studio-panel .panel-sign[data-kind="error"] { color: var(--panel-error); }
+studio-panel .panel-sign[data-kind="warning"] { color: var(--panel-warning); }
+studio-panel .panel-sign[data-kind="note"] { color: var(--panel-link); }
+studio-panel .panel-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; margin: 0; }
+studio-panel .panel-facts dt { color: var(--panel-quiet); }
+studio-panel .panel-facts dd { margin: 0; color: var(--panel-strong); }
+studio-panel code { font: 12px/16px Consolas, "Cascadia Mono", monospace; }
+
+@media (forced-colors: active) { studio-panel .panel-bar { border-bottom-color: CanvasText; } }

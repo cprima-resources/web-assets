@@ -1,0 +1,95 @@
+/* Patterns that present and sell something, and the layouts "landing-…" and "pricing". Needs tokens.css and layouts.css. */
+:is([data-layout^="landing"], [data-layout="pricing"]) [data-region="main"] > * + * { margin-top: 4.5rem; }
+[data-layout="pricing"] [data-region="main"] > h1 + * { margin-top: 0; }
+
+/* ---- price tiers ---- */
+ui-prices { display: block; }
+.ui-period { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.ui-period legend { float: left; margin: 0 .5rem 0 0; padding: 0; font-weight: 600; }
+.ui-period label { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem 1rem; border: var(--ui-line); border-radius: var(--ui-radius-m); font-weight: 400; cursor: pointer; }
+.ui-period label:has(:checked) { border-color: var(--theme-accent); background: var(--theme-surface); font-weight: 600; }
+.ui-period input { margin: 0; }
+.ui-price-note { margin: .75rem 0 1.5rem; color: var(--theme-quiet); }
+.ui-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.ui-tier { display: flex; flex-direction: column; margin: 0; padding: 1.5rem; border: var(--ui-line); border-radius: var(--ui-radius-m); background: var(--theme-ground); }
+.ui-tier > * { margin: 0 0 .75rem; }
+.ui-tier :is(h2, h3) { margin: 0 0 .5rem !important; font-size: 1.3rem !important; }
+.ui-tier[data-highlight] { position: relative; border: 2px solid var(--theme-brand); }
+.ui-tier-mark { margin: -1.5rem -1.5rem 1.25rem; padding: .4rem 1.5rem; background: var(--theme-brand); color: var(--theme-on-brand); font-weight: 600; }
+.ui-price { min-height: 6.5rem; }
+.ui-price strong { font-size: 2.2rem; line-height: 1.1; }
+.ui-price small { display: block; color: var(--theme-quiet); font-size: var(--ui-text-s); }
+.ui-tier ul { flex: 1; margin-bottom: 1.5rem; padding: 0; list-style: none; }
+.ui-tier li { margin: 0; padding: .3rem 0 .3rem 1.6rem; position: relative; }
+.ui-tier li::before { content: "✓" / ""; position: absolute; left: 0; color: var(--theme-success); font-weight: 700; }
+
+/* ---- feature comparison ---- */
+ui-compare { display: block; }
+ui-compare table { width: 100%; margin: 0; border-collapse: collapse; }
+ui-compare :is(th, td) { padding: .65rem .9rem; border-bottom: var(--ui-line); text-align: start; vertical-align: top; }
+@media (max-width: 699px) {
+  ui-compare :is(table, tbody, tr, th, td) { display: block; }
+  ui-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  ui-compare tbody tr { margin-bottom: 1rem; border: var(--ui-line); border-radius: var(--ui-radius-m); overflow: hidden; }
+  ui-compare tbody th { background: var(--theme-surface); }
+  ui-compare td { display: flex; justify-content: space-between; gap: 1rem; text-align: end; }
+  ui-compare td::before { content: attr(data-label); font-weight: 600; text-align: start; }
+  ui-compare tr > :last-child { border-bottom: 0; }
+}
+
+/* ---- hero, features, quote, logos, questions, band, announcement ---- */
+.ui-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); align-items: center; gap: 2.5rem; }
+.ui-hero :is(h1, h2) { margin: 0 0 1rem; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.2rem) !important; line-height: 1.1; }
+.ui-hero p { margin: 0 0 1.5rem; font-size: var(--ui-text-l); }
+.ui-hero img { display: block; width: 100%; height: auto; border-radius: var(--ui-radius-m); }
+.ui-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.ui-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.ui-features > li { margin: 0; }
+.ui-features i { color: var(--theme-accent); font-size: 1.6rem; }
+.ui-features h3 { margin: .6rem 0 .3rem; font-size: 1.15rem; }
+.ui-features p { margin: 0; }
+.ui-quote { max-width: var(--ui-read); margin: 0; padding: 0 0 0 1.5rem; border-left: 4px solid var(--theme-brand); }
+.ui-quote blockquote { margin: 0 0 .75rem; padding: 0; border: 0; background: none; font-size: 1.3rem; line-height: 1.45; }
+.ui-quote figcaption { margin: 0; color: var(--theme-quiet); font-size: 1rem; }
+.ui-logos { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.ui-logos li { display: grid; flex: 1 1 9rem; place-items: center; min-height: 4.5rem; margin: 0; padding: .5rem; border: 1px dashed var(--theme-border); border-radius: var(--ui-radius-m); color: var(--theme-quiet); }
+.ui-questions { max-width: var(--ui-read); }
+.ui-questions details { margin: 0; padding: 0; border: 0; border-bottom: var(--ui-line); border-radius: 0; background: none; }
+.ui-questions summary { padding: .9rem .25rem; font-weight: 600; cursor: pointer; }
+.ui-questions details > :not(summary) { margin: 0 .25rem 1rem; }
+.ui-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: 2rem; border-radius: var(--ui-radius-m); background: var(--theme-surface); }
+.ui-band :is(h2, p) { margin: 0; }
+/* The name and the pages of one product, below the header of the website. */
+.ui-product { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; font-family: var(--ui-font-control); }
+.ui-product strong { font-size: var(--ui-text-l); }
+.ui-product a[aria-current] { color: inherit; font-weight: 700; text-decoration: none; }
+[data-region="main"] > .ui-product + :not(ui-frames) { margin-top: 1.5rem !important; }
+.ui-product + ui-frames { margin-top: 1.5rem; }
+.ui-announcement { margin: 0; padding: .5rem var(--ui-edge); background: var(--theme-text); color: var(--theme-ground); text-align: center; }
+.ui-announcement a { color: inherit; font-weight: 600; }
+@media (max-width: 899px) {
+  :is([data-layout^="landing"], [data-layout="pricing"]) [data-region="main"] > * + * { margin-top: 3rem; }
+  .ui-price { min-height: 0; }
+}
+
+/* ---- resources, pictures of a program, evidence ---- */
+.ui-resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.ui-resources > li { margin: 0; padding: 1rem 1.25rem; border: var(--ui-line); border-radius: var(--ui-radius-m); }
+.ui-resources h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.ui-resources p { margin: 0 0 .25rem; }
+.ui-showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.ui-showcase li, .ui-showcase figure { margin: 0; }
+.ui-showcase img { display: block; width: 100%; height: auto; border: var(--ui-line); }
+/* A claim, its number, and where the number can be looked up. Without a source it is no evidence. */
+.ui-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem 2rem; margin: 0; }
+.ui-evidence > div { padding-left: 1rem; border-left: 4px solid var(--theme-accent); }
+.ui-evidence dt { font-weight: 600; }
+.ui-evidence dd { margin: 0; }
+.ui-evidence strong { font-size: 2rem; line-height: 1.2; }
+.ui-hero ui-code { min-width: 0; }
+/* Two things that belong together, side by side when there is room. */
+.ui-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem 3rem; align-items: start; }
+.ui-two > * { min-width: 0; margin: 0; }
+.ui-sign-up label { display: block; margin: 0 0 .75rem; }
+.ui-sign-up input { display: block; box-sizing: border-box; width: 100%; margin: .25rem 0 0; }
+.ui-sign-up [role="status"] { margin: .75rem 0 0; }

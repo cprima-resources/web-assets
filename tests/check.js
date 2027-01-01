@@ -70,7 +70,9 @@ try { themes.choose("nothing"); expect(false, "refuses an unknown theme"); } cat
 
 await document.fonts.load('900 1em "Font Awesome 7 Free"', "\uf015");
 expect(document.fonts.check('900 1em "Font Awesome 7 Free"', "\uf015"), "icon font");
-expect(document.querySelector("wa-icon").shadowRoot.querySelector("svg path"), "icon inside a component");
+const drawn = () => document.querySelector("wa-icon").shadowRoot?.querySelector("svg path");
+for (let wait = 0; wait < 100 && !drawn(); wait++) await new Promise((go) => setTimeout(go, 100)); // it loads by itself
+expect(drawn(), "icon inside a component");
 const foreign = performance.getEntriesByType("resource").map((e) => e.name).filter((n) => !n.startsWith(location.origin));
 expect(foreign.length === 0, `loads from elsewhere: ${foreign}`);
 

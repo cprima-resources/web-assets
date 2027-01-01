@@ -1,0 +1,77 @@
+/* A history with its lanes: <ui-commits>. It can also be loaded alone, inside VS Code; then the colours come from the editor.
+   Never solarized-orange: that is the header. Green, cyan and yellow are left out because their lines stand out too little from
+   solarized-base3 (less than 3 to 1). Lanes are also told apart by their place, and branches by their names. */
+ui-commits {
+  --lane-0: var(--solarized-blue, var(--vscode-charts-blue, currentcolor)); --lane-1: var(--solarized-magenta, var(--vscode-charts-red, currentcolor));
+  --lane-2: var(--solarized-violet, var(--vscode-charts-purple, currentcolor)); --lane-3: var(--theme-quiet, var(--vscode-charts-foreground, currentcolor));
+  --ground: var(--theme-ground, var(--vscode-editor-background, Canvas)); --quiet: var(--theme-quiet, var(--vscode-descriptionForeground, currentcolor));
+  --edge: var(--theme-border, var(--vscode-editorWidget-border, currentcolor)); --chosen: var(--theme-surface, var(--vscode-list-activeSelectionBackground, rgba(128, 128, 128, .35)));
+  --chosen-text: var(--theme-text, var(--vscode-list-activeSelectionForeground, currentcolor)); --near: var(--theme-surface, var(--vscode-list-hoverBackground, rgba(128, 128, 128, .15)));
+  --row: 1.75em;
+  display: block; width: 100%; min-width: 0; container: commits / inline-size;
+}
+.ui-commits-parts { min-width: 0; }
+.ui-commits-list { position: relative; min-width: 0; overflow: hidden auto; border: 1px solid var(--edge); background: var(--ground); font-size: max(12px, .9375em); }
+.ui-commits-body { position: relative; }
+.ui-commits-lines { position: absolute; z-index: 1; top: 0; left: 0; overflow: visible; pointer-events: none; }
+:is(.ui-commits-heads, .ui-commits-row) { display: grid; grid-template-columns: minmax(0, 1fr) 5.5em minmax(0, 9em) 6.5em; align-items: center; column-gap: .75em; box-sizing: border-box; height: var(--row); padding: 0 .5em 0 calc(var(--graph, 2em) + .4em); }
+.ui-commits-heads { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--edge); background: var(--ground); font-weight: 600; }
+.ui-commits-heads .graph { position: absolute; left: .4em; max-width: var(--graph); overflow: hidden; }
+.ui-commits-heads .message { grid-column: 1; }
+/* Rows out of sight are not laid out; their height is known. Searching in the page finds them all the same. */
+.ui-commits-row { cursor: pointer; content-visibility: auto; contain-intrinsic-height: var(--row); }
+.ui-commits-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-commits-row code { padding: 0; border: 0; background: none; color: inherit; font-size: max(12px, .9em); }
+.ui-commits-row:hover { background: var(--near); }
+.ui-commits-row[aria-selected="true"] { background: var(--chosen); color: var(--chosen-text); box-shadow: inset 3px 0 0 var(--lane-0); }
+.ui-commits-row:focus-visible { outline: 2px solid var(--theme-accent, var(--vscode-focusBorder, currentcolor)); outline-offset: -2px; }
+.ui-commits-row[data-line] .message { font-weight: 600; }
+.ui-commits-row[data-out]:not([aria-selected="true"]) { color: var(--quiet); font-style: italic; }
+.ui-commits-row[data-out] .message { font-weight: 400; }
+
+.ui-commits-ref { position: relative; display: inline-block; box-sizing: border-box; max-width: 12em; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; margin-inline-end: .4em; padding: 0 .45em; border: 1px solid var(--lane); border-radius: 1em; background: var(--ground); color: var(--theme-text, var(--vscode-foreground, currentcolor)); font-size: max(12px, .875em); font-style: normal; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.ui-commits-ref[data-kind="tag"] { border-radius: 0; border-style: dashed; font-weight: 400; }
+.ui-commits-ref[data-kind="head"] { border-width: 2px; border-radius: 0; }
+.ui-commits-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+[data-colour="0"] { --lane: var(--lane-0); }
+[data-colour="1"] { --lane: var(--lane-1); }
+[data-colour="2"] { --lane: var(--lane-2); }
+[data-colour="3"] { --lane: var(--lane-3); }
+.ui-commits-lines path { fill: none; stroke: var(--lane); stroke-width: 1.75; }
+.ui-commits-lines path[data-line] { stroke-width: 3.25; }
+.ui-commits-lines [data-dot] { fill: var(--lane); stroke: var(--lane); stroke-width: 2; }
+.ui-commits-lines :is([data-dot="merge"], [data-dot="head"]) { fill: var(--ground); }
+.ui-commits-lines [data-dot="head"] { stroke-width: 3; }
+/* A dot that does not fit the filter is small and empty; its lines stay whole. */
+.ui-commits-lines [data-out] { fill: var(--ground); stroke-width: 1; }
+
+.ui-commits-details { min-width: 0; padding: .75em .25em; overflow-wrap: anywhere; }
+.ui-commits-details h3 { margin: 0 0 .4em; font-size: 1.1em; }
+.ui-commits-text { margin: 0 0 .6em; white-space: pre-line; }
+.ui-commits-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15em .9em; margin: 0; }
+.ui-commits-details :is(dt, .ui-commits-quiet) { color: var(--quiet); }
+.ui-commits-details dt { font-weight: 400; }
+.ui-commits-details dd { margin: 0; }
+.ui-commits-details ul { margin: 0; padding: 0; list-style: none; }
+.ui-commits-details li { margin: 0; }
+.ui-commits-details a { display: inline-block; min-height: 24px; }
+
+@container commits (min-width: 70rem) {
+  .ui-commits-parts { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1rem; }
+}
+@container commits (max-width: 640px) {
+  :is(.ui-commits-heads, .ui-commits-row) { grid-template-columns: minmax(0, 1fr) 5.5em 6.5em; }
+  :is(.ui-commits-heads, .ui-commits-row) .who { display: none; }
+}
+/* Narrow: lines and message. The rest stands in the details. */
+@container commits (max-width: 399px) {
+  :is(.ui-commits-heads, .ui-commits-row) { grid-template-columns: minmax(0, 1fr); }
+  :is(.ui-commits-heads, .ui-commits-row) :is(.number, .when) { display: none; }
+  .ui-commits-heads .graph { display: none; }
+  .ui-commits-row .ui-commits-ref { max-width: 5em; }
+  .ui-commits-details dl { grid-template-columns: minmax(0, 1fr); }
+  .ui-commits-details dd { margin-bottom: .3em; }
+}
+@media (forced-colors: active) { .ui-commits-lines { --lane: CanvasText; } .ui-commits-row[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+@media print { .ui-commits-list { max-height: none !important; overflow: visible; } }

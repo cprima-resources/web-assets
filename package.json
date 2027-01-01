@@ -1,0 +1,13 @@
+{
+  "name": "web-assets",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/trace.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trace",
+  "description": "A procedure line by line, and what it does step by step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "summary",
+    "lines",
+    "steps"
+  ],
+  "properties": {
+    "contract": {
+      "const": "trace/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line",
+          "text",
+          "values"
+        ],
+        "properties": {
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    }
+  }
+}

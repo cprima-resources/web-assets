@@ -1,0 +1,10 @@
+{
+  "icon": {
+    "name": "head-side-gear",
+    "library": "Font Awesome",
+    "free": false,
+    "fallback": "shapes",
+    "decision": "for now",
+    "note": "Not in the free files. It shows on a website that loads its own kit or its own copy of the icons; everywhere else the fallback does. The favicon is a file and stays as it is."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/program.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "program",
+  "description": "One program as a tree of steps, and its text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "path",
+    "language",
+    "text",
+    "steps"
+  ],
+  "properties": {
+    "contract": {
+      "const": "program/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "text": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "minItems": 0,
+      "maxItems": 5000
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "from": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "state": {
+          "enum": [
+            "missing",
+            "circle",
+            "unknown",
+            "limit"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "value"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "direction": {
+                "enum": [
+                  "in",
+                  "out",
+                  "both"
+                ]
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/step"
+                },
+                "minItems": 0,
+                "maxItems": 5000
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        }
+      }
+    }
+  }
+}

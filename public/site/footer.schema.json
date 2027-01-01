@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assets.cprima.net/site/footer.schema.json",
+  "title": "The default footer of all websites",
+  "description": "Complete. A link without an address is not set yet. Repository and licence belong to one website and stand in its own file, never here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "variant",
+    "identity",
+    "groups",
+    "required"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "variant": {
+      "$ref": "#/$defs/variant"
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9-]{0,39}$": {
+          "$ref": "#/$defs/variant"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "url",
+        "years"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "url": {
+          "$ref": "#/$defs/address"
+        },
+        "years": {
+          "type": "string",
+          "pattern": "^\\d{4}([-–]\\d{4})?$"
+        }
+      }
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9-]{0,39}$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "links"
+          ],
+          "properties": {
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "order": {
+              "$ref": "#/$defs/ids"
+            },
+            "links": {
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[a-z][a-z0-9-]{0,39}$": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/label"
+                    },
+                    "href": {
+                      "$ref": "#/$defs/address"
+                    },
+                    "repositoryPath": {
+                      "type": "string",
+                      "pattern": "^/[\\w./-]*$"
+                    }
+                  }
+                }
+              },
+              "minProperties": 1
+            }
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "order": {
+      "$ref": "#/$defs/ids"
+    },
+    "required": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+      }
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "\\S"
+    },
+    "address": {
+      "type": "string",
+      "pattern": "^https://[^/?#@\\s]+([/?#]\\S*)?$"
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,39}$"
+      }
+    },
+    "variant": {
+      "enum": [
+        "technical",
+        "extended",
+        "minimal",
+        "attribution"
+      ]
+    }
+  }
+}

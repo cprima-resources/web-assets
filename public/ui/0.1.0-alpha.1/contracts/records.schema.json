@@ -1,0 +1,123 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/records.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "records",
+  "description": "Records of any kind, and the fields they have.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "fields",
+    "records"
+  ],
+  "properties": {
+    "contract": {
+      "const": "records/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "label",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^(?!(and|or|not)$)[A-Za-z][\\w.-]*$",
+            "description": "a letter, then letters, digits, _ . or -"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "type": {
+            "enum": [
+              "text",
+              "number",
+              "list",
+              "objects"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "label",
+                "type"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^(?!(and|or|not)$)[A-Za-z][\\w.-]*$",
+                  "description": "a letter, then letters, digits, _ . or -"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "type": {
+                  "enum": [
+                    "text",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 20
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 40
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "filter",
+          "text"
+        ],
+        "properties": {
+          "filter": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 40
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0,
+      "maxItems": 5000
+    }
+  }
+}

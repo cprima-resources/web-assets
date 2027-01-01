@@ -9,10 +9,10 @@ import http.server
 import json
 import pathlib
 import queue
-import subprocess
 import sys
-import tempfile
 import threading
+
+from browser import browser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "public/index.html").read_text("utf-8")
@@ -28,7 +28,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/check.html":
             return super().do_GET()
-        script = f"{SEND}\ntry {{\n{SCRIPT}\n}} catch (error) {{ send({{ problems: [String(error.stack)] }}); }}"
+        script = f"{SEND}\ntry {{\n{SCRIPT}\n}} catch (error) {{ send({{ problems: [`${{error}} ${{error?.stack ?? ''}}`] }}); }}"
         body = PAGE.replace("</body>", f'<script type="module">{script}</script></body>').encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -45,24 +45,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=ROOT / "public"))
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256  # a page asks for many files at once; the usual 5 would turn some away
+
+
+server = Server(("127.0.0.1", 0), functools.partial(Handler, directory=ROOT / "public"))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 failed = False
 for device, extra in (("light", ["--blink-settings=preferredColorScheme=1"]), ("dark", ["--blink-settings=preferredColorScheme=0"])):
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        browser = subprocess.Popen(
-            [sys.argv[1], "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", *extra,
-             f"http://127.0.0.1:{server.server_port}/check.html"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        try:
+    try:
+        with browser(sys.argv[1], *extra, page=f"http://127.0.0.1:{server.server_port}/check.html"):
             result = results.get(timeout=40)
-        except queue.Empty:
-            result = {"problems": ["no result within 40 seconds"]}
-        finally:
-            if sys.platform == "win32":  # the browser is several processes
-                subprocess.run(["taskkill", "/T", "/F", "/PID", str(browser.pid)], capture_output=True)
-            browser.kill()
-            browser.wait(timeout=20)
+    except queue.Empty:
+        result = {"problems": ["no result within 40 seconds"]}
     print(device, "device:", json.dumps(result, indent=1))
     failed = failed or bool(result["problems"]) or result.get("device") != device
 server.shutdown()

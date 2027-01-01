@@ -1,0 +1,207 @@
+/* The look of Reveal.js, made of the --theme-* names, so every theme works. Loaded by slides.js after reveal.css.
+ * Sizes are in pixels of the slide (1280 x 720, on a phone 400 x 680); Reveal.js makes the whole slide larger or smaller. */
+.reveal-viewport { background: var(--theme-ground); color: var(--theme-text); }
+html:not(.reveal-print) .reveal:not([embedded]) { height: calc(100dvh - 2.6rem); }
+.reveal { color: var(--theme-text); font-size: 30px; line-height: 1.4; }
+.reveal .slides { text-align: left; }
+.reveal .slides section { box-sizing: border-box; height: 100%; padding: 44px 64px 20px; }
+.reveal .slides section.stack { padding: 0; }
+.reveal :is(h1, h2, h3) { margin: 0 0 28px; color: inherit; font-weight: 700; line-height: 1.15; }
+.reveal h1 { font-size: 76px; }
+.reveal h2 { padding-bottom: 12px; border-bottom: 3px solid var(--theme-brand); font-size: 44px; }
+.reveal h3 { margin-bottom: 12px; font-size: 32px; }
+.reveal p, .reveal li { margin: 0 0 16px; font-size: inherit; }
+.reveal :is(ul, ol) { display: block; margin: 0 0 16px 1.1em; padding: 0; }
+.reveal small { font-size: 22px; color: var(--theme-quiet); }
+.reveal a { color: var(--theme-accent); }
+.reveal blockquote { width: auto; margin: 24px 0; padding: 4px 0 4px 32px; border: 0; border-left: 6px solid var(--theme-brand); background: none; box-shadow: none; font-size: 40px; font-style: normal; line-height: 1.35; }
+.reveal img { max-width: 100%; max-height: 440px; margin: 0; border-radius: 8px; }
+.reveal table { width: 100%; margin: 0; border-collapse: collapse; font-size: 28px; }
+.reveal table :is(th, td) { padding: 12px 16px; border-bottom: 1px solid var(--theme-border); text-align: left; }
+.reveal :not(pre) > code { padding: 0 .25em; border-radius: 4px; background: var(--theme-surface); color: inherit; font-family: var(--ui-font-code); font-size: .9em; }
+
+/* Title and section slides: filled with the brand colour, white text. */
+.reveal .slides section:is(.ui-slide-title, .ui-slide-section) { display: flex !important; flex-direction: column; justify-content: center; background: var(--theme-brand); color: var(--theme-on-brand); }
+.reveal .slides section:is(.ui-slide-title, .ui-slide-section)[hidden] { display: none !important; }
+.reveal :is(.ui-slide-title, .ui-slide-section) :is(h2, p, small, a) { border: 0; color: inherit; }
+.reveal .ui-slide-section h2 { font-size: 64px; }
+.ui-slide-columns { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 48px; }
+
+/* ---- code ---- */
+.reveal pre { width: 100%; margin: 0 0 20px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 24px; line-height: 1.5; }
+.reveal pre code { display: block; box-sizing: border-box; max-height: 460px; padding: 20px 24px; overflow: auto; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-surface); color: var(--theme-text); font-family: var(--ui-font-code); font-size: inherit; }
+.reveal .hljs-ln-numbers { padding-right: 20px !important; color: var(--theme-quiet); }
+.reveal pre table { font-size: inherit; }
+.reveal pre table td { padding: 0; border: 0; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: .45; }
+.hljs-comment { color: var(--theme-quiet); font-style: italic; }
+.hljs-string, .hljs-attr, .hljs-attribute { color: var(--theme-success); }
+.hljs-keyword, .hljs-tag, .hljs-name, .hljs-selector-class, .hljs-selector-tag, .hljs-built_in, .hljs-title { color: var(--theme-accent); }
+.hljs-number, .hljs-literal { color: var(--theme-warning); }
+
+/* ---- a diagram of boxes and arrows ---- */
+.ui-slide-flow { display: flex; align-items: stretch; gap: 20px; margin: 40px 0 !important; padding: 0 !important; list-style: none; }
+.ui-slide-flow li { flex: 1; margin: 0; padding: 24px 20px; border: 2px solid var(--theme-accent); border-radius: 10px; background: var(--theme-surface); text-align: center; }
+.ui-slide-flow li + li { position: relative; margin-left: 28px; }
+.ui-slide-flow li + li::before { content: "→" / "then"; position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; color: var(--theme-accent); font-size: 32px; }
+
+/* ---- elements with data ---- */
+.reveal .ui-chart { padding: 0; border: 0; }
+.reveal .ui-chart > figcaption > strong { display: none; } /* the slide has its heading */
+.reveal .ui-chart > figcaption, .reveal .ui-chart .ui-chart-key, .reveal .ui-chart-unit { margin: 0 0 8px; font-size: 22px; }
+.reveal .ui-chart details, .reveal .ui-chart .ui-chart-source, .reveal .ui-cloud-links, .reveal .ui-cloud-table { display: none; }
+
+/* ---- the patterns that sell something, as frames. Nothing that is read is smaller than 18 pixels of the slide. ---- */
+.reveal .ui-frame > :is(h1, h2, h3):first-child { margin: 0 0 26px; padding-bottom: 12px; border-bottom: 3px solid var(--theme-brand); font-size: 44px; line-height: 1.15; }
+/* What follows the heading stands in the middle of the room that is left. */
+.reveal .slides section.ui-frame { display: flex !important; flex-direction: column; }
+html:not(.reveal-print) .reveal .slides section.ui-frame[hidden] { display: none !important; }
+html.reveal-print .reveal .slides section.ui-frame { display: flex !important; box-sizing: border-box; height: 720px !important; padding: 44px 64px 20px !important; }
+.reveal .ui-frame > * { flex: none; }
+.reveal .ui-frame > :is(h1, h2, h3):first-child + * { margin-top: auto !important; }
+.reveal .ui-frame > :nth-last-child(1 of :not(.notes)) { margin-bottom: auto !important; }
+.reveal .ui-frame-part { float: right; color: var(--theme-quiet); font-size: 24px; font-weight: 400; line-height: 2; }
+.reveal .ui-frame wa-button { font-size: 24px; }
+.reveal .ui-hero { grid-template-columns: 1.1fr 1fr; gap: 48px; margin-top: auto; }
+.reveal .ui-hero:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
+.reveal .ui-hero :is(h1, h2) { margin: 0 0 24px; padding: 0; border: 0; font-size: 62px !important; line-height: 1.1; }
+.reveal .ui-hero p { margin: 0 0 28px; font-size: 28px; line-height: 1.4; }
+.reveal .ui-hero img { max-height: 560px; }
+.reveal .ui-hero-actions { gap: 16px 28px; font-size: 24px; }
+.reveal .ui-features { grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin: 0; padding: 0; list-style: none; display: grid; }
+.reveal .ui-features i { font-size: 76px; }
+.reveal .ui-features h3 { margin: 24px 0 10px; font-size: 40px; }
+.reveal .ui-features p { font-size: 29px; }
+.reveal .ui-period { font-size: 22px; }
+.reveal .ui-price-note { margin: 10px 0 16px; font-size: 20px; }
+.reveal .ui-tiers { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; display: grid; }
+.reveal .ui-tiers > li { margin: 0; padding: 18px 20px; font-size: 21px; line-height: 1.35; }
+.reveal .ui-tier > * { margin: 0 0 8px; }
+.reveal .ui-tier :is(h2, h3) { margin: 0 0 4px !important; padding: 0; border: 0; font-size: 28px !important; }
+.reveal .ui-tier p { font-size: 21px; }
+.reveal .ui-tier-mark { margin: -18px -20px 12px; padding: 6px 20px; }
+.reveal .ui-price { min-height: 92px; }
+.reveal .ui-price strong { font-size: 42px; }
+.reveal .ui-price small { font-size: 18px; }
+.reveal .ui-tier ul { display: block; margin: 0 0 12px; padding: 0; list-style: none; }
+.reveal .ui-tier ul li { margin: 0; padding: 2px 0 2px 26px; font-size: 21px; }
+.reveal .ui-tier wa-button { font-size: 21px; }
+.reveal ui-compare table, .reveal .ui-table table { font-size: 26px; line-height: 1.3; }
+.reveal ui-compare table :is(th, td), .reveal .ui-table table :is(th, td) { padding: 11px 16px; }
+.reveal .ui-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.reveal .ui-showcase figcaption { margin-top: 10px; font-size: 22px; }
+.reveal .ui-evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; margin: 0; }
+.reveal .ui-evidence dt { font-size: 28px; }
+.reveal .ui-evidence dd { margin: 0; font-size: 26px; }
+.reveal .ui-evidence strong { display: block; font-size: 110px; }
+.reveal .ui-questions { max-width: none; }
+.reveal .ui-questions summary { margin: 0; padding: 14px 0 6px; font-size: 30px; }
+.reveal .ui-questions details > :not(summary) { margin: 0 0 14px; font-size: 25px; }
+.reveal .ui-quote { max-width: 1000px; margin: 0; padding-left: 32px; border-left-width: 6px; }
+.reveal .ui-quote blockquote { margin: 0 0 16px; padding: 0; border: 0; font-size: 38px; }
+.reveal .ui-quote figcaption { font-size: 24px; }
+.reveal .ui-logos { display: flex; gap: 20px; margin: 48px 0 0; padding: 0; list-style: none; }
+.reveal .ui-logos li { min-height: 88px; font-size: 21px; }
+.reveal .ui-band { flex-direction: column; align-items: flex-start; justify-content: center; box-sizing: border-box; flex: 1; margin: 0 !important; padding: 64px; }
+.reveal .ui-band h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 60px; }
+.reveal .ui-band p { font-size: 30px; }
+.reveal .ui-frame ui-code pre { margin: 0; font-size: 25px; line-height: 1.6; }
+.reveal .ui-hero:has(ui-code) { grid-template-columns: 1fr 1fr; }
+.reveal .ui-hero ui-code pre { font-size: 21px; }
+.reveal .ui-frame ui-code + * { margin-top: 32px; }
+.reveal .ui-frame ol { font-size: 30px; }
+.reveal .ui-frame ol li { margin-bottom: 18px; }
+.reveal .ui-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.reveal .ui-frame :is(label, input, textarea, button) { font-size: 22px; }
+
+/* ---- pictures: as large as the room below a heading allows, in their own shape ---- */
+.reveal ui-two-pictures { width: 100%; }
+.reveal .ui-two-stage { width: min(100%, 540px * var(--ratio)); }
+.reveal .ui-two-stage > wa-comparison > img { max-width: none; max-height: none; margin: 0; }
+.reveal .ui-two-name { padding: 4px 18px; font-size: 24px; }
+.reveal .ui-side-by-side { gap: 32px; }
+.reveal .ui-side-by-side figcaption { margin-top: 8px; font-size: 24px; }
+.reveal ui-marked-picture[data-state="drawn"] { grid-template-columns: minmax(0, 820px) minmax(0, 1fr); gap: 40px; }
+.reveal ui-marked-picture > img { max-height: 500px; margin: 0; }
+/* The marks lie on the picture only when it has the size of their layer. */
+.reveal .ui-annotated-picture img { max-width: 100%; max-height: none; margin: 0; }
+.reveal ui-marked-picture .ui-marked-words { margin: 0; padding: 0 0 0 1.2em; font-size: 28px; }
+.reveal ui-marked-picture .ui-marked-words li { margin: 0 0 20px; }
+.reveal :is(.ui-two-note, .ui-marked-note) { font-size: 20px; }
+/* A process on a slide: the picture as a whole, and below it the words about the part that has been reached. */
+.reveal ui-process-diagram { width: 100%; }
+.reveal ui-process-diagram :is(h3, .ui-diagram-bar, .ui-diagram-list, .ui-diagram-notes) { display: none; }
+.reveal .ui-diagram-place { max-height: 440px; overflow: hidden; border: 0; }
+.reveal .ui-diagram .ui-chart-value { min-height: 2.6em; font-size: 22px; }
+.reveal ui-decision .ui-rules { margin: 0; }
+.reveal ui-decision .ui-rules h4 { display: none; }
+.reveal ui-decision :is(p, td, th) { font-size: 22px; }
+.reveal ui-decision small { font-size: 18px; }
+.reveal ui-decision code { padding: 0; background: none; }
+@media (max-width: 599px) {
+  .reveal ui-marked-picture[data-state="drawn"] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .reveal ui-marked-picture .ui-marked-words { font-size: 20px; }
+}
+
+/* ---- a term and its definition ---- */
+.reveal .ui-frame > ui-definition { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; }
+.reveal .ui-definition-words > h2 { margin: 0; padding: 0; border: 0; font-family: var(--ui-font-text); font-size: 84px !important; line-height: 1.05; }
+.reveal .ui-definition-words > .ui-long { margin: 4px 0 0; font-size: 36px; }
+.reveal .ui-said { width: auto; margin: 32px 0 0; }
+.reveal .ui-said[data-kind="quotation"] { padding-left: 28px; border-left-width: 6px; }
+.reveal .ui-said > :is(blockquote, p) { width: auto; margin: 0; padding: 0; border: 0; font-size: 33px; line-height: 1.35; }
+.reveal .ui-said > figcaption { margin-top: 8px; font-size: 20px; }
+.reveal .ui-second { margin-top: 24px; }
+.reveal .ui-second > blockquote { font-size: 24px; }
+.reveal .ui-apart { max-width: none; margin: 24px 0 0; font-size: 24px; }
+.reveal .ui-sides { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 48px; margin-top: 36px; }
+.reveal .ui-sides h3 { margin: 0; font-size: 30px; }
+.reveal .ui-sides .ui-said { margin-top: 14px; }
+.reveal .ui-frame ol.ui-sources { margin: 32px 0 0 1.2em; font-size: 24px; }
+.reveal .ui-frame ol.ui-sources li { margin-bottom: 20px; }
+.reveal ui-definition[data-picture="half"] .ui-said > :is(blockquote, p), .reveal ui-definition[data-picture="background"] .ui-said > :is(blockquote, p) { font-size: 30px; }
+.reveal ui-definition[data-picture="background"] > .ui-definition-words { padding: 32px 36px; }
+.reveal ui-definition > .ui-credit { font-size: 18px; }
+
+/* ---- controls and the bar below ---- */
+.reveal .controls { color: var(--theme-accent); }
+/* On a picture the arrows need an edge of the ground colour. */
+.reveal:has(section.present ui-definition[data-picture]) .controls button { opacity: 1; filter: drop-shadow(0 0 2px var(--theme-ground)) drop-shadow(0 0 2px var(--theme-ground)) drop-shadow(0 0 3px var(--theme-ground)); }
+.reveal .progress { color: var(--theme-brand); background: var(--theme-surface); }
+.reveal .slide-number { right: auto; left: 12px; bottom: 10px; padding: 4px 8px; border-radius: 4px; background: var(--theme-surface); color: var(--theme-text); font-size: 15px; }
+.reveal .slide-number a { color: inherit; }
+.reveal :focus-visible { outline: var(--ui-focus); outline-offset: 3px; }
+.ui-slide-bar:is([data-region="footer"], .ui-forms-bar) { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; height: 2.6rem; padding: 0 1rem; background: var(--theme-surface); }
+.ui-slide-bar theme-switcher label { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .9rem; }
+.ui-slide-bar select { width: auto; height: 1.9rem; margin: 0; padding-block: 0; font-size: .9rem; }
+.ui-slide-bar > site-footer { flex-wrap: nowrap; overflow: hidden; padding: 0 0 0 4rem; white-space: nowrap; }
+.ui-slide-bar > site-footer .ui-footer-line { flex-wrap: nowrap; }
+.ui-slide-bar > site-footer * { white-space: nowrap; }
+.ui-slide-bar.ui-forms-bar:has(+ ui-frames[embedded]) { position: static; height: auto; padding: .4rem 1rem; }
+.reveal-print .ui-slide-bar, .print-pdf .ui-slide-bar { display: none; }
+.reveal.overview .slides section { outline: 4px solid var(--theme-border); }
+.reveal.overview .slides section.present { outline-color: var(--theme-accent); }
+
+@media (max-width: 599px) {
+  .reveal { font-size: 20px; }
+  .reveal .slides section { padding: 20px 18px 12px; }
+  .reveal :is(h1, h2, h3) { margin-bottom: 16px; }
+  .reveal h1 { font-size: 40px; }
+  .reveal h2 { font-size: 28px; }
+  .reveal h3 { font-size: 22px; }
+  .reveal .ui-slide-section h2 { font-size: 36px; }
+  .reveal blockquote { padding-left: 18px; font-size: 24px; }
+  .reveal small { font-size: 17px; }
+  .reveal table { font-size: 17px; }
+  .reveal table :is(th, td) { padding: 8px 6px; }
+  .reveal pre { font-size: 13px; }
+  .reveal pre code { padding: 12px; }
+  .reveal img { max-height: 300px; }
+  .ui-slide-columns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ui-slide-flow { flex-direction: column; gap: 36px; margin: 16px 0 !important; }
+  .ui-slide-flow li, .ui-slide-flow li + li { margin-left: 0; padding: 12px; }
+  .ui-slide-flow li + li::before { content: "↓" / "then"; right: auto; left: 50%; top: -20px; translate: -50% -50%; font-size: 24px; }
+  .ui-slide-bar theme-switcher label { font-size: 0; }
+  /* Too long for a phone: it can be moved, and fades where it goes on. */
+  .ui-slide-bar > site-footer { overflow-x: auto; padding: 0; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); }
+}

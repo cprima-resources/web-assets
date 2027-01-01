@@ -1,0 +1,180 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/course.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "course",
+  "description": "Units in any depth, and the lessons in them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "summary",
+    "units"
+  ],
+  "properties": {
+    "contract": {
+      "const": "course/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "minutes",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "minItems": 1,
+                "maxItems": 5000
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "questions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "question",
+                    "points"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "kind": {
+                      "enum": [
+                        "choice",
+                        "several",
+                        "text"
+                      ]
+                    },
+                    "question": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "answers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "minItems": 2,
+                      "maxItems": 10
+                    },
+                    "right": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "maxItems": 10
+                    },
+                    "why": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "points": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 5000
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        }
+      }
+    }
+  }
+}

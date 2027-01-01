@@ -1,0 +1,101 @@
+/* What the websites of the brand have in common beside the bar: bands, rules, statements, sources. Needs tokens.css.
+ * brand.md names the website each of them comes from, and what was corrected. */
+
+/* ---- a band above the header, for the state of the website ---- */
+.ui-stage { margin: 0; padding: .45rem var(--ui-edge); background: var(--theme-quiet); color: var(--theme-ground); font: 1rem / 1.35 var(--ui-font-control); text-align: center; }
+.ui-stage a { color: inherit; font-weight: 700; }
+.ui-stage i { margin-right: .4rem; }
+
+/* ---- a round sign in the bar ---- */
+.ui-logo { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: .5rem; border-radius: 50%; background: var(--theme-on-brand); color: var(--theme-brand); vertical-align: middle; }
+.ui-logo i { margin: 0 !important; font-size: 1.25rem; }
+@media (max-width: 479px) { .ui-brand .ui-logo { display: none; } .ui-brand { font-size: 1.05rem; } .ui-actions select { max-width: 6.5rem; } } /* the name needs the room */
+
+/* ---- opening block between two lines; a header block with a line below ---- */
+.ui-opening { padding: 2.25rem var(--ui-space-xl); border-block: 4px solid var(--theme-brand); background: var(--theme-surface); }
+.ui-opening > * { max-width: var(--ui-read); }
+.ui-opening h1 { margin: 0 0 .5rem; }
+.ui-opening p:last-child { margin-bottom: 0; }
+.ui-title-block { padding: 2.25rem var(--ui-space-xl) 1.5rem; border-bottom: 4px solid var(--solarized-yellow); background: var(--theme-brand); color: var(--theme-on-brand); }
+.ui-title-block :is(h1, h2) { margin: 0 0 .4rem; color: inherit; }
+.ui-title-block p { margin: 0 0 1rem; }
+.ui-title-block ul { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin: 0; padding: 0; list-style: none; font-family: var(--ui-font-control); }
+.ui-title-block li { margin: 0; }
+.ui-title-block a { color: inherit; font-weight: 700; }
+
+/* ---- statement, headings with a line, a command ---- */
+.ui-statement { max-width: var(--ui-read); color: var(--theme-brand); font: 700 1.5rem / 1.3 var(--ui-font-heading); } /* large and bold: 3 to 1 is enough */
+.ui-dash::before { content: ""; display: block; width: 2.75rem; height: 4px; margin-bottom: .6rem; background: var(--theme-brand); }
+.ui-ruled { padding-bottom: .35rem; border-bottom: 2px solid var(--theme-brand); }
+.ui-command { margin: 0 0 1.25rem; padding: 1rem 1.25rem; overflow-x: auto; border: 0; border-left: 5px solid var(--theme-brand); border-radius: 0; background: var(--theme-surface); color: var(--theme-text); font-size: 1rem; }
+
+/* ---- a long article ---- */
+.ui-article { max-width: var(--ui-read); font-size: 1.3rem; line-height: 1.55; }
+.ui-article h1 { font-size: 2.9rem; line-height: 1.1; }
+.ui-article h2 { margin: 2.25rem 0 .75rem; font-size: 1.9rem; }
+.ui-article li { margin-bottom: .4rem; }
+
+/* ---- sources and terms ---- */
+.ui-citations { margin: 0; padding: 0; list-style: none; counter-reset: source; }
+.ui-citations li { position: relative; margin: 0 0 1rem; padding-left: 2.5rem; counter-increment: source; }
+.ui-citations li::before { content: "[" counter(source) "]"; position: absolute; left: 0; font-family: var(--ui-font-control); font-weight: 700; color: var(--theme-quiet); }
+.ui-citations small { display: block; font-size: 1rem; color: var(--theme-quiet); }
+.ui-citations a { overflow-wrap: anywhere; }
+.ui-glossary { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: 0 1.5rem; margin: 0; }
+.ui-glossary :is(dt, dd) { margin: 0; padding: .7rem 0; border-top: var(--ui-line); }
+.ui-glossary dt { font-family: var(--ui-font-heading); font-weight: 700; }
+.ui-glossary dd small { display: block; font-size: 1rem; color: var(--theme-quiet); }
+
+/* ---- an example to download, and where it was tried ---- */
+.ui-solution { padding: 1.25rem 1.5rem; border: var(--ui-line); border-radius: var(--ui-radius-m); }
+.ui-solution > :first-child { margin-top: 0; }
+.ui-solution .ui-files { margin: 1rem 0; padding: 0; list-style: none; font-family: var(--ui-font-control); }
+.ui-solution .ui-files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: 0; padding: .55rem 0; border-top: var(--ui-line); }
+.ui-solution .ui-files a { margin-left: auto; font-weight: 700; }
+.ui-solution .ui-files li > span { flex: 1 1 18rem; min-width: 0; }
+.ui-solution .ui-files a { padding: .4rem 0; }
+.ui-solution .ui-files small { flex-basis: 100%; overflow-wrap: anywhere; color: var(--theme-quiet); font-size: var(--ui-text-s); }
+.ui-solution-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; max-width: 46rem; margin: 1rem 0; }
+.ui-solution-pictures img { display: block; width: 100%; height: auto; border: var(--ui-line); }
+.ui-solution-facts { display: grid; gap: .2rem 1rem; margin: 1rem 0; }
+.ui-solution-facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; max-width: 34rem; }
+.ui-solution-facts dt { color: var(--theme-quiet); font-weight: 400; }
+.ui-solution-facts dd { margin: 0; }
+.ui-observations { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.ui-observations > li { margin: 0; padding: .75rem 1rem; border: var(--ui-line); border-radius: var(--ui-radius-m); }
+.ui-observations p { margin: 0 0 .35rem; }
+.ui-observations ul { margin: 0; }
+/* One part at a time, each with a tab; without the script all stand below each other. */
+ui-parts { display: block; }
+ui-parts > [role="tablist"] { display: flex; flex-wrap: wrap; gap: 0 .25rem; border-bottom: var(--ui-line); }
+ui-parts [role="tab"] { width: auto; height: auto; min-height: 2.5rem; margin: 0; padding: .4rem 1rem; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--theme-text); font: inherit; font-family: var(--ui-font-control); cursor: pointer; }
+ui-parts [role="tab"][aria-selected="true"] { border-bottom-color: var(--theme-accent); font-weight: 700; }
+ui-parts [role="tab"]:hover { background: var(--theme-surface); }
+ui-parts [role="tabpanel"] { padding: .75rem 0; }
+@media screen { ui-parts [role="tabpanel"] > .ui-parts-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } ui-parts [data-away] { display: none; } }
+@media print { ui-parts > [role="tablist"] { display: none; } }
+
+/* ---- domains: a coloured dot, always with its words ---- */
+.ui-domain { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--ui-font-control); }
+.ui-domain::before { content: ""; flex: none; width: .8rem; height: .8rem; border: 1px solid var(--theme-text); border-radius: 50%; }
+.ui-domain[data-domain="app"]::before { background: var(--ui-domain-app); }
+.ui-domain[data-domain="biz"]::before { background: var(--ui-domain-biz); }
+.ui-domain[data-domain="dat"]::before { background: var(--ui-domain-dat); }
+.ui-domain[data-domain="tec"]::before { background: var(--ui-domain-tec); }
+
+/* ---- the layout "minimal": one narrow column, and perhaps a line at the top ---- */
+[data-layout="minimal"] body { display: grid; grid-template-rows: 1fr auto; align-items: center; min-height: 100dvh; }
+[data-layout="minimal"] body[data-line] { align-items: start; border-top: 6px solid var(--theme-brand); }
+[data-layout="minimal"] { --ui-width: 34rem; } /* one narrow column; the width switcher is not there */
+[data-layout="minimal"] [data-region="main"] { padding-block: 3rem; }
+[data-layout="minimal"] h1 { margin: 0 0 .15rem; }
+[data-layout="minimal"] .ui-statement { margin: 0 0 1.75rem; font-size: 1.3rem; }
+
+@media (max-width: 599px) {
+  .ui-opening, .ui-title-block { padding-inline: var(--ui-space-m); }
+  .ui-article { font-size: 1.2rem; }
+  .ui-article h1 { font-size: 2.1rem; }
+  .ui-article h2 { font-size: 1.6rem; }
+  .ui-glossary { grid-template-columns: minmax(0, 1fr); }
+  .ui-glossary dd { padding-top: 0; border-top: 0; }
+}

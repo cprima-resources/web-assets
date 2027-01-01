@@ -1,0 +1,78 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/files.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "files",
+  "description": "The files of a project, and the last change of each.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "summary",
+    "files"
+  ],
+  "properties": {
+    "contract": {
+      "const": "files/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "size",
+          "changed"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[^/]+(/[^/]+)*$",
+            "description": "names with / between them"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changed": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$",
+            "description": "2027, 2027-01, 2027-01-31 or 2027-01-31T10:00Z"
+          },
+          "by": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 200000
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 20000
+    }
+  }
+}

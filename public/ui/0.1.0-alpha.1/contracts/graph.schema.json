@@ -1,0 +1,89 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/graph.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "graph",
+  "description": "Things, and which of them needs which.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "contract": {
+      "const": "graph/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 5000
+    }
+  }
+}

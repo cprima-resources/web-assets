@@ -1,0 +1,573 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/definitions.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "definitions",
+  "description": "Terms with a definition that says who wrote it, where and when.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "terms"
+  ],
+  "properties": {
+    "contract": {
+      "const": "definitions/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "text",
+              "source",
+              "id",
+              "term"
+            ],
+            "properties": {
+              "kind": {
+                "const": "quotation"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "source": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "author",
+                  "title",
+                  "published",
+                  "href",
+                  "looked",
+                  "license"
+                ],
+                "properties": {
+                  "author": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "page": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "published": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$"
+                  },
+                  "updated": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$",
+                    "description": "2027, 2027-01, 2027-01-31 or 2027-01-31T10:00Z"
+                  },
+                  "href": {
+                    "type": "string",
+                    "pattern": "^https://[^\\s]+$",
+                    "description": "https://..."
+                  },
+                  "looked": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "the day it was read, 2027-01-31"
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                }
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "term": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "long": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "distinct": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "term",
+                  "text"
+                ],
+                "properties": {
+                  "term": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                }
+              },
+              "example": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "image": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "src",
+                  "alt",
+                  "credit",
+                  "license",
+                  "place"
+                ],
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "pattern": "^(https?://|(?![a-zA-Z][a-zA-Z0-9+.-]*:))[^\\s]+$",
+                    "description": "https://..., or a way inside the website"
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "credit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "place": {
+                    "enum": [
+                      "half",
+                      "background"
+                    ]
+                  },
+                  "focus": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                }
+              },
+              "second": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "source"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "author",
+                      "title",
+                      "published",
+                      "href",
+                      "looked",
+                      "license"
+                    ],
+                    "properties": {
+                      "author": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "section": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "page": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "published": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$"
+                      },
+                      "updated": {
+                        "type": "string",
+                        "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$",
+                        "description": "2027, 2027-01, 2027-01-31 or 2027-01-31T10:00Z"
+                      },
+                      "href": {
+                        "type": "string",
+                        "pattern": "^https://[^\\s]+$",
+                        "description": "https://..."
+                      },
+                      "looked": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "description": "the day it was read, 2027-01-31"
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "text",
+              "id",
+              "term"
+            ],
+            "properties": {
+              "kind": {
+                "const": "own wording"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "term": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "long": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "distinct": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "term",
+                  "text"
+                ],
+                "properties": {
+                  "term": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                }
+              },
+              "example": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "image": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "src",
+                  "alt",
+                  "credit",
+                  "license",
+                  "place"
+                ],
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "pattern": "^(https?://|(?![a-zA-Z][a-zA-Z0-9+.-]*:))[^\\s]+$",
+                    "description": "https://..., or a way inside the website"
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "credit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "place": {
+                    "enum": [
+                      "half",
+                      "background"
+                    ]
+                  },
+                  "focus": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "sides"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "sides": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "text",
+                    "source",
+                    "label"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "quotation"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "source": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "author",
+                        "title",
+                        "published",
+                        "href",
+                        "looked",
+                        "license"
+                      ],
+                      "properties": {
+                        "author": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        },
+                        "section": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        },
+                        "page": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        },
+                        "published": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$"
+                        },
+                        "updated": {
+                          "type": "string",
+                          "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}(:\\d{2})?Z)?)?)?$",
+                          "description": "2027, 2027-01, 2027-01-31 or 2027-01-31T10:00Z"
+                        },
+                        "href": {
+                          "type": "string",
+                          "pattern": "^https://[^\\s]+$",
+                          "description": "https://..."
+                        },
+                        "looked": {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "description": "the day it was read, 2027-01-31"
+                        },
+                        "license": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        }
+                      }
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "text",
+                    "label"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "own wording"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  }
+                }
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 3
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 5000
+    }
+  }
+}

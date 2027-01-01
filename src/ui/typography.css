@@ -1,0 +1,28 @@
+/* The typefaces of the brand, from fonts/0.1.0-alpha.1, and which text has which. Needs tokens.css.
+ * This file relies on no other stylesheet: without the component library the typefaces are the same. */
+@font-face { font-family: "Linux Libertine"; font-weight: 400; font-style: normal; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinLibertine.woff2") format("woff2"); }
+@font-face { font-family: "Linux Libertine"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinLibertineB.woff2") format("woff2"); }
+@font-face { font-family: "Linux Libertine"; font-weight: 400; font-style: italic; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinLibertineI.woff2") format("woff2"); }
+@font-face { font-family: "Linux Libertine"; font-weight: 700; font-style: italic; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinLibertineBI.woff2") format("woff2"); }
+@font-face { font-family: "Linux Biolinum"; font-weight: 400; font-style: normal; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinBiolinum.woff2") format("woff2"); }
+@font-face { font-family: "Linux Biolinum"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinBiolinumB.woff2") format("woff2"); }
+@font-face { font-family: "Linux Biolinum"; font-weight: 400; font-style: italic; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/LinBiolinumI.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Mono"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("../../fonts/0.1.0-alpha.1/NotoSansMono-Regular.woff2") format("woff2"); }
+
+html { font-family: var(--ui-font-text); }
+body { font-family: var(--ui-font-text); font-size: var(--ui-text-read); line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, legend, summary,
+button, input, select, textarea, label, table, nav, figcaption,
+[data-region]:is([data-region="header"], [data-region="sidebar"], [data-region="toolbar"], [data-region="aside"], [data-region="status"], [data-region="footer"]) { font-family: var(--ui-font-control); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--ui-font-heading); font-weight: 700; line-height: 1.2; }
+code, pre, kbd, samp { font-family: var(--ui-font-code); font-size: .82em; } /* Noto Sans Mono has taller small letters */
+pre code { font-size: inherit; }
+
+/* The component library takes its typefaces from these names. */
+:root:root {
+  --wa-font-family-body: var(--ui-font-control);
+  --wa-font-family-heading: var(--ui-font-heading);
+  --wa-font-family-longform: var(--ui-font-text);
+  --wa-font-family-code: var(--ui-font-code);
+  --wa-font-size-scale: 1.0625;
+}

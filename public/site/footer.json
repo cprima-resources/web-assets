@@ -1,0 +1,35 @@
+{
+  "$schema": "https://assets.cprima.net/site/footer.schema.json",
+  "schemaVersion": 1,
+  "variant": "technical",
+  "variants": { "minimal": "minimal", "forwarder": "minimal", "presentation": "attribution", "landing-event": "extended", "landing-product": "extended", "landing-profile": "extended", "landing-presentation": "attribution", "pricing": "extended" },
+  "identity": { "name": "cprima", "url": "https://cprima.net/", "years": "2027" },
+  "groups": {
+    "project": {
+      "label": "Project",
+      "links": {
+        "source": { "label": "Source repository", "repositoryPath": "/" },
+        "issues": { "label": "Report an issue", "repositoryPath": "/issues" }
+      }
+    },
+    "resources": {
+      "label": "Resources",
+      "links": {
+        "assets": { "label": "Shared assets", "href": "https://assets.cprima.net/" },
+        "brand": { "label": "Brand guide", "href": "https://cprima-resources.github.io/pages-template/brand.md" },
+        "llms": { "label": "For language models", "href": "https://cprima-resources.github.io/pages-template/llms.txt" },
+        "tokens": { "label": "Design tokens", "href": "https://cprima-resources.github.io/pages-template/tokens.json" }
+      }
+    },
+    "information": {
+      "label": "Information",
+      "links": {
+        "contact": { "label": "Contact" },
+        "impressum": { "label": "Impressum" },
+        "privacy": { "label": "Privacy" }
+      }
+    }
+  },
+  "order": ["project", "resources", "information"],
+  "required": ["information.contact", "information.impressum", "information.privacy"]
+}

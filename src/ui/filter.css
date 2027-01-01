@@ -1,0 +1,28 @@
+/* The box for filter expressions and its table, filter.js. Needs views.css. */
+:is(ui-filter-box, ui-filter-table) { display: block; min-width: 0; }
+.ui-filter > label { margin: 0; font-weight: 600; }
+.ui-filter-line { display: flex; gap: .5rem; }
+.ui-filter-line input { box-sizing: border-box; flex: 1 1 auto; width: auto; min-width: 0; height: 2.75rem; margin: 0; padding: 0 .75rem; border: 2px solid var(--theme-border); border-radius: var(--ui-radius-m); background: var(--theme-ground); color: var(--theme-text); font: 1.05rem var(--ui-font-code); }
+.ui-filter-line input::placeholder { color: var(--theme-quiet); opacity: 1; }
+.ui-filter-line input:focus { border-color: var(--theme-accent); outline: 2px solid var(--theme-accent); outline-offset: 1px; }
+.ui-filter-line input[aria-invalid="true"] { border-color: var(--theme-danger); border-style: dashed; }
+.ui-filter-error { padding: .5rem .75rem; border-left: 4px double var(--theme-danger); background: var(--theme-surface); overflow-wrap: anywhere; }
+.ui-filter .ui-view-state { overflow-wrap: anywhere; }
+.ui-filter-examples { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ui-filter-example { display: block; max-width: 100%; width: auto; height: auto; min-height: 1.75rem; margin: 0; padding: .2rem .6rem; border: 1px solid var(--theme-border); border-radius: var(--ui-radius-m); background: var(--theme-ground); box-shadow: none; color: var(--theme-text); text-align: start; white-space: normal; cursor: pointer; }
+.ui-filter-example code { padding: 0; border: 0; background: none; color: inherit; font: .9rem / 1.4 var(--ui-font-code); overflow-wrap: anywhere; }
+.ui-filter-about { color: var(--theme-quiet); }
+.ui-filter-example:hover { border-color: var(--theme-accent); background: var(--theme-ground); }
+.ui-filter-example[aria-pressed="true"] { border-color: var(--theme-accent); box-shadow: inset 4px 0 0 var(--theme-accent); }
+.ui-filter-fields > summary { overflow-wrap: anywhere; }
+.ui-filter-fields code { white-space: pre; }
+.ui-filter-inside th { padding-inline-start: 2rem; }
+.ui-filter-table { max-height: 32rem; margin-top: 1rem; overflow: auto; border: 1px solid var(--theme-border); }
+.ui-filter-table table { margin: 0; }
+.ui-filter-table thead th { position: sticky; top: 0; background: var(--theme-surface); white-space: nowrap; }
+.ui-table.ui-filter-table :is(td, th):nth-child(n) { min-width: 0; }
+.ui-filter-table tbody th { white-space: nowrap; }
+.ui-filter-table .ui-tags { flex-wrap: nowrap; }
+.ui-filter-table .ui-tag { white-space: nowrap; }
+.ui-filter-entry { display: block; white-space: nowrap; }
+@media print { .ui-filter-examples, .ui-filter-fields { display: none; } .ui-filter-table { max-height: none; } }

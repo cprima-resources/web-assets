@@ -2,3 +2,6 @@
 # Files of others stay exactly as published.
 public/fontawesome/** -text
 public/webawesome/** -text
+public/reveal/** -text
+public/fonts/** -text
+public/packages/** -text

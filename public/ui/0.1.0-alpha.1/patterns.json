@@ -1,0 +1,703 @@
+{
+  "patterns": [
+    {
+      "id": "application-shell", "title": "Application shell", "files": ["shell.js", "layouts.css"],
+      "purpose": "Header, sidebar, main, outline and footer of a page. On a narrow screen the sidebar opens from a menu button.",
+      "use": "<html data-layout=\"documentation\"> and data-region on <header>, <nav>, <main>, <aside>, <footer>",
+      "rules": ["Use the elements header, nav, main, aside and footer; data-region does not replace them.", "Put a link with the class ui-skip first in the body.", "White (#ffffff) text on the brand colour; solarized-base3 (#fdf6e3) only for large or bold text."]
+    },
+    {
+      "id": "navigation-tree", "title": "Navigation tree", "files": ["tree.js", "patterns.css"],
+      "purpose": "Links in groups that fold, over any number of levels.",
+      "use": "<ui-tree></ui-tree>, then tree.items = [{ title, items: [{ title, href, words, count }] }] and tree.current = href",
+      "rules": ["Set the current entry; its groups open by themselves.", "Put it into a nav element with a label."]
+    },
+    {
+      "id": "search", "title": "Search", "files": ["search.js", "patterns.css"],
+      "purpose": "Filters a navigation tree while typing. Enter opens the first entry left.",
+      "use": "<ui-search for=\"id-of-the-tree\" label=\"Find an element\"></ui-search>; event ui-search with { query }",
+      "rules": ["Every word must occur, in any order.", "Say how many entries are left."]
+    },
+    {
+      "id": "filter-checkboxes", "title": "Filter checkboxes", "files": ["search.js", "patterns.css"],
+      "purpose": "Groups of values to tick, with the number of entries for each.",
+      "use": "<ui-filters></ui-filters>, then filters.facets = [{ key, title, values: [{ value, title, count }] }]; event ui-filter with { chosen }",
+      "rules": ["Inside a group one of the ticked values is enough; every group with ticks must fit.", "Always offer a way to clear them."]
+    },
+    {
+      "id": "table-of-contents", "title": "Table of contents", "files": ["toc.js", "patterns.css"],
+      "purpose": "Lists the sections of a page and marks the one being read.",
+      "use": "<ui-toc for=\"main\" label=\"On this page\"></ui-toc>; refresh() after the content has changed",
+      "rules": ["Sections need an id and a heading.", "It hides itself when there are fewer than two."]
+    },
+    {
+      "id": "breadcrumb-trail", "title": "Breadcrumb trail", "files": ["breadcrumbs.js", "patterns.css"],
+      "purpose": "The way to this page.",
+      "use": "<ui-breadcrumbs></ui-breadcrumbs>, then breadcrumbs.items = [{ title, href }, { title }]",
+      "rules": ["The last entry is the page itself and not a link."]
+    },
+    {
+      "id": "code-viewer", "title": "Code viewer", "files": ["code.js", "patterns.css"],
+      "purpose": "Code in colours, with a button that copies it.",
+      "use": "<ui-code label=\"...\"><script type=\"text/plain\">...</script></ui-code>, or the property code",
+      "rules": ["Long lines wrap; nothing is hidden at the side.", "Give it a label that says what the code is."]
+    },
+    {
+      "id": "resizable-panels", "title": "Resizable panels", "files": ["layouts.css"],
+      "purpose": "Areas whose border can be dragged, also with the arrow keys.",
+      "use": "<wa-split-panel class=\"ui-split\" position-in-pixels=\"272\" primary=\"start\"> with two children, slot=\"start\" and slot=\"end\"",
+      "rules": ["Set --min and --max, so no area disappears.", "On a narrow screen the areas stand below each other."]
+    },
+    {
+      "id": "command-palette", "title": "Command palette", "files": ["palette.js", "patterns.css"],
+      "purpose": "Finds a page or a command by typing. Ctrl+K opens it.",
+      "use": "<ui-palette></ui-palette>, then palette.commands = [{ title, group, href }, { title, run }]; a button with data-ui-palette opens it",
+      "rules": ["One per page.", "Everything in it can also be reached without it."]
+    },
+    {
+      "id": "toolbar", "title": "Toolbar", "files": ["toolbar.js", "patterns.css"],
+      "purpose": "Joins actions: one stop for the Tab key, and the arrow keys move inside.",
+      "use": "<ui-toolbar label=\"...\"><button type=\"button\" class=\"ui-button\">...</button></ui-toolbar>",
+      "rules": ["Give it a label.", "An icon alone needs an aria-label."]
+    },
+    {
+      "id": "status-bar", "title": "Status bar", "files": ["status.js", "patterns.css"],
+      "purpose": "A line of short facts about what is on screen.",
+      "use": "<ui-status live></ui-status>, then status.set(\"records\", \"12 of 40 records\")",
+      "rules": ["Facts only, no actions.", "Use live on one status bar at most."]
+    },
+    {
+      "id": "console", "title": "Console", "files": ["console.js", "patterns.css"],
+      "purpose": "Collects messages with time and kind.",
+      "use": "<ui-console label=\"Messages\"></ui-console>, then console.write(\"error\", \"...\"); kinds: output, info, warning, error",
+      "rules": ["The kind is a word as well as a colour.", "It keeps the last 500 entries."]
+    },
+    {
+      "id": "notifications", "title": "Notifications", "files": ["notify.js"],
+      "purpose": "A short message in the corner.",
+      "use": "import { notify } from \".../notify.js\"; notify(\"The file was saved.\", { kind: \"success\" })",
+      "rules": ["Errors stay until they are closed.", "Nothing that exists only there: it disappears."]
+    },
+    {
+      "id": "loading-and-error-states", "title": "Loading and error states", "files": ["state.js", "patterns.css"],
+      "purpose": "Stands where content is loading, missing or failed.",
+      "use": "<ui-state kind=\"loading|empty|error\" heading=\"...\">What to do next</ui-state>",
+      "rules": ["Say what happened and what the reader can do."]
+    },
+    {
+      "id": "own-files-or-kit", "title": "Own files or kit", "files": ["sources.js"],
+      "purpose": "A website with a paid edition names its own address; what does not load is replaced by the free files.",
+      "use": "data-ui-icons, data-ui-icons-kit, data-ui-components or data-ui-components-kit on <html>",
+      "rules": ["No paid files and no kit code in a public repository.", "Never rely on an icon that the free files do not have without checking data-ui-sources."]
+    },
+    {
+      "id": "tab-group", "title": "Tab group", "files": [],
+      "purpose": "Several views of the same thing in one place. From the component library.",
+      "use": "<wa-tab-group><wa-tab panel=\"a\">A</wa-tab><wa-tab-panel name=\"a\">...</wa-tab-panel></wa-tab-group>",
+      "rules": ["Not for steps that follow each other."]
+    },
+    {
+      "id": "drawer", "title": "Drawer", "files": [],
+      "purpose": "An area that slides in from the side. From the component library.",
+      "use": "<wa-drawer label=\"...\">...</wa-drawer>, then drawer.open = true",
+      "rules": ["It needs a label and a way to close it."]
+    },
+    {
+      "id": "price-tiers", "title": "Price tiers", "files": ["prices.js", "marketing.css"],
+      "purpose": "Three or four offers side by side, one highlighted, with a switch between monthly and yearly.",
+      "use": "<ui-prices currency=\"EUR\" tax=\"including 19 % tax\"><ul class=\"ui-tiers\"><li class=\"ui-tier\" data-highlight>...<p class=\"ui-price\" data-month=\"12\" data-year=\"120\">...</p></li></ul></ui-prices>",
+      "rules": ["The price shows currency, period and tax.", "Mark the highlighted tier in words (ui-tier-mark), not by colour alone.", "Nothing is selected in advance that costs extra, and no condition is hidden."]
+    },
+    {
+      "id": "feature-comparison", "title": "Feature comparison", "files": ["prices.js", "marketing.css"],
+      "purpose": "A table of the tiers; on a phone every feature becomes a block of its own.",
+      "use": "<ui-compare><table>...</table></ui-compare>",
+      "rules": ["Column and row headings are th elements.", "Write yes and no, not only a tick."]
+    },
+    {
+      "id": "hero", "title": "Hero", "files": ["marketing.css"],
+      "purpose": "The start of a product page: what it is, for whom, and one main action.",
+      "use": "<section class=\"ui-hero\"><div><h1>...</h1><p>...</p></div><img ...></section>",
+      "rules": ["One main action; a second one is a plain link."]
+    },
+    {
+      "id": "feature-grid", "title": "Feature grid", "files": ["marketing.css"],
+      "purpose": "What the product does, in short pieces of equal weight.",
+      "use": "<ul class=\"ui-features\"><li><i class=\"fa-solid fa-bell\"></i><h3>...</h3><p>...</p></li></ul>",
+      "rules": ["Three to six pieces."]
+    },
+    {
+      "id": "customer-quote", "title": "Customer quote", "files": ["marketing.css"],
+      "purpose": "The words of a customer.",
+      "use": "<figure class=\"ui-quote\"><blockquote>...</blockquote><figcaption>...</figcaption></figure>",
+      "rules": ["Real customers only, with permission. Mark a placeholder as one."]
+    },
+    {
+      "id": "logo-row", "title": "Logo row", "files": ["marketing.css"],
+      "purpose": "Who uses it.",
+      "use": "<ul class=\"ui-logos\"><li>...</li></ul>",
+      "rules": ["Only with the agreement of the owner. Mark a placeholder as one."]
+    },
+    {
+      "id": "questions-and-answers", "title": "Questions and answers", "files": ["marketing.css"],
+      "purpose": "What people ask before they buy.",
+      "use": "<div class=\"ui-questions\"><details><summary>...</summary><p>...</p></details></div>",
+      "rules": ["Also answer the inconvenient questions."]
+    },
+    {
+      "id": "call-to-action-band", "title": "Call-to-action band", "files": ["marketing.css"],
+      "purpose": "Repeats the main action at the end of a page.",
+      "use": "<section class=\"ui-band\"><div><h2>...</h2></div><wa-button variant=\"brand\">...</wa-button></section>",
+      "rules": ["The same action as in the hero."]
+    },
+    {
+      "id": "announcement-bar", "title": "Announcement bar", "files": ["marketing.css"],
+      "purpose": "One line above everything else.",
+      "use": "<p class=\"ui-announcement\">... <a href=\"...\">...</a></p>",
+      "rules": ["No countdowns and no invented shortage."]
+    },
+    {
+      "id": "picture-metadata", "title": "Picture metadata", "files": ["artifact.js", "patterns.css"],
+      "purpose": "Reads what a PNG says about itself, recalculates the checksum of its pixels, and refuses damaged files. Draft.",
+      "use": "<ui-artifact src=\"picture.png\"></ui-artifact>; readArtifact(blob, { schemas }) for scripts",
+      "rules": ["Text from a file is shown as text, never as HTML.", "A file of the visitor stays in the browser."]
+    },
+    {
+      "id": "slide-deck", "title": "Slide deck", "files": ["slides.js", "slides.css"],
+      "purpose": "A deck of slides with the themes of the website, speaker notes and printing. Uses the self-hosted Reveal.js.",
+      "use": "<html data-layout=\"presentation\">, <main data-region=\"main\" class=\"reveal\"><div class=\"slides\"><section id=\"start\">...</section></div></main>, then startSlides()",
+      "rules": ["Every slide has an id; it is its address.", "Headings have a line in the brand colour. Only the title slide and section slides are filled with it, with white (#ffffff) text.", "One thought per slide."]
+    },
+    {
+      "id": "gallery", "title": "Gallery", "files": ["patterns.css"],
+      "purpose": "Many small pictures of equal size with captions, several in a row.",
+      "use": "<div class=\"ui-gallery\"> with <figure><img><figcaption>; put class=\"ui-gallery\" on a <wa-lightbox> to open them large",
+      "rules": ["At least four pictures; fewer are figures in the text.", "Every picture has a description in alt and a caption that can be seen."]
+    },
+    {
+      "id": "width-switcher", "title": "Width switcher", "files": ["width.js", "shell.js", "tokens.css"],
+      "purpose": "The visitor chooses how wide the content is: narrow, standard, wide or full. The same on every page.",
+      "use": "<script src=\".../width.js\"></script> in the head after theme.js; the shell adds <width-switcher> by itself",
+      "rules": ["No page sets a maximum width for its content; layouts use --ui-width.", "Running text stays below --ui-read in every width."]
+    },
+    {
+      "id": "band-for-the-state", "title": "Band for the state", "files": ["brand.css"],
+      "purpose": "Says above the header that a website is an alpha version, and how to contribute.",
+      "use": "band: { text, link, href } in window.site, for every page; or <p class=\"ui-stage\"> as the first element of the body",
+      "rules": ["One line, one link.", "Take it away when it is no longer true."]
+    },
+    {
+      "id": "opening-block", "title": "Opening block", "files": ["brand.css"],
+      "purpose": "Begins a page: a block between two lines in the brand colour, or a block filled with it.",
+      "use": "<div class=\"ui-opening\"> or <div class=\"ui-title-block\"> with a heading, a sentence and perhaps links",
+      "rules": ["Once per page, at the top."]
+    },
+    {
+      "id": "statement-and-lines", "title": "Statement and lines", "files": ["brand.css"],
+      "purpose": "A sentence that carries the page, headings with a dash or a line, and a command to copy.",
+      "use": "<p class=\"ui-statement\">, <h2 class=\"ui-dash\">, <h2 class=\"ui-ruled\">, <pre class=\"ui-command\"><code>",
+      "rules": ["A statement is large and bold; ordinary text never has the brand colour.", "One kind of line per page."]
+    },
+    {
+      "id": "long-article", "title": "Long article", "files": ["brand.css"],
+      "purpose": "A text to read: large headings, short lines, Linux Libertine.",
+      "use": "<article class=\"ui-article\">",
+      "rules": ["Short paragraphs, a heading every few of them.", "One first-level heading."]
+    },
+    {
+      "id": "sources-and-terms", "title": "Sources and terms", "files": ["brand.css"],
+      "purpose": "Numbered sources with the day they were read, and a glossary.",
+      "use": "<ol class=\"ui-citations\"> and <dl class=\"ui-glossary\">",
+      "rules": ["A source has a title, who wrote it, its address and the day it was read.", "A term is explained in everyday words."]
+    },
+    {
+      "id": "choosing-a-landing-page", "title": "Choosing a landing page", "files": ["marketing.css"],
+      "purpose": "Eight layouts, landing-project to landing-profile, that say what something is and lead to one action.",
+      "use": "<html data-layout=\"landing-project\">; blocks: ui-hero, ui-features, ui-resources, ui-evidence, ui-showcase, ui-quote, ui-logos, ui-questions, ui-band, <ui-prices>",
+      "rules": ["Only the opening and the next step are needed.", "One main action; repeated only with the same words and the same address.", "A link says where it leads.", "A claim has a number and a source, or it is left out.", "A demonstration works; a placeholder is called a placeholder."]
+    },
+    {
+      "id": "example-to-download", "title": "Example to download", "files": ["brand.css", "parts.js", "contracts.js"],
+      "purpose": "An example with its files in several versions, what is inside, and where it was tried with which result.",
+      "use": "<section class=\"ui-solution\">, made from data of the contract solution/1 (contracts/solution.schema.json); <ui-parts label=\"...\"> around the sections gives each a tab",
+      "rules": ["Order: summary, pictures, facts, deliverables, what is inside, where it was tried, how to use it, read more.", "Version, size, day and SHA-256 for every file, measured by a tool and never typed.", "One version is marked as the newest.", "A result names the environment, the day, and passed, failed or error in words; a finding says low, medium or high.", "It works without scripts."]
+    },
+    {
+      "id": "domains", "title": "Domains", "files": ["tokens.css", "brand.css"],
+      "purpose": "Four domains, each with a coloured dot and its words: business, data, application, technology.",
+      "use": "<span class=\"ui-domain\" data-domain=\"app\">Application</span>; the values are app, biz, dat and tec",
+      "rules": ["Never the dot alone."]
+    },
+    {
+      "id": "footer", "title": "Footer", "files": ["footer.js", "footer-data.js", "footer.css"],
+      "purpose": "The end of every page: one default for all websites, which a website and a page change only where they differ.",
+      "use": "<footer data-region=\"footer\"><site-footer></site-footer></footer>, and footer: \"footer.json\" in the site object of the header",
+      "rules": ["Left out means inherited, a value replaces, null removes, a new id adds.", "Groups and links are named by id, never by their place.", "Repository and licence stand in the file of the website; the default never claims them.", "Who removes contact, Impressum or privacy gives the reason in \"reasons\".", "Write the finished footer into the pages when publishing: node tools/footer.mjs."]
+    },
+    {
+      "id": "footer-technical", "title": "Footer: technical", "files": ["footer.js", "footer-data.js", "footer.css"],
+      "purpose": "Project, resources and information in columns, then owner, licence and version; for engineering tools, demos and explainers.",
+      "use": "<footer data-region=\"footer\"><site-footer></site-footer></footer>; the layout of the page chooses this kind",
+      "rules": ["solarized-orange is reserved for the header; a footer has none.", "It repeats no navigation.", "Declare the repository public or private in footer.json of the website; it is never guessed. With private, do not name it.", "Type nothing into the page; change the default with footer.json of the website, or with JSON in the element.", "It is not fixed: below the content on a long page, at the lower edge of the window on a short one."]
+    },
+    {
+      "id": "footer-extended", "title": "Footer: extended", "files": ["footer.js", "footer-data.js", "footer.css"],
+      "purpose": "Words about the product, then the technical footer; for marketing and product websites.",
+      "use": "<site-footer variant=\"extended\">, and \"note\" for the words; the layouts landing and pricing choose it by themselves",
+      "rules": ["solarized-orange is reserved for the header; a footer has none.", "It repeats no navigation.", "Declare the repository public or private in footer.json of the website; it is never guessed. With private, do not name it.", "Type nothing into the page; change the default with footer.json of the website, or with JSON in the element."]
+    },
+    {
+      "id": "footer-minimal", "title": "Footer: minimal", "files": ["footer.js", "footer-data.js", "footer.css"],
+      "purpose": "One line, for redirects and the pages behind a QR code.",
+      "use": "<site-footer variant=\"minimal\">; the layout minimal chooses it by itself",
+      "rules": ["solarized-orange is reserved for the header; a footer has none.", "It repeats no navigation.", "Declare the repository public or private in footer.json of the website; it is never guessed. With private, do not name it.", "Type nothing into the page; change the default with footer.json of the website, or with JSON in the element."]
+    },
+    {
+      "id": "footer-attribution", "title": "Footer: attribution", "files": ["footer.js", "footer-data.js", "footer.css"],
+      "purpose": "The name of the work, owner, licence and version in one line; for slides.",
+      "use": "<footer data-region=\"footer\" class=\"ui-slide-bar\"><site-footer>, and \"note\" for the name of the work; the layout presentation chooses this kind",
+      "rules": ["solarized-orange is reserved for the header; a footer has none.", "It repeats no navigation.", "Declare the repository public or private in footer.json of the website; it is never guessed. With private, do not name it.", "Type nothing into the page; change the default with footer.json of the website, or with JSON in the element."]
+    },
+    {
+      "id": "picture-with-marks", "title": "Picture with marks", "files": ["slide-pictures.js", "slide-pictures.css", "annotated.js", "patterns.css"],
+      "purpose": "Lays dimming, rectangles and highlights over a picture. They are data; the pixels stay unmarked. Draft.",
+      "use": "<ui-annotated></ui-annotated>, then annotated.show({ src, alt, width, height, annotations }); for a picture that carries its marks in itself: <ui-marked-picture src=\"picture.png\" schema=\"schema.json\">, on a slide with data-steps",
+      "rules": ["On a slide the words stand beside the picture and cover nothing.", "A picture without metadata is shown as it is, and the page says so.", "Dimming hides nothing. Private data must be removed from the pixels.", "The mask layer lies below the drawing layer; holes never touch the drawing.", "Every mark with a meaning has a label in words."]
+    },
+    {
+      "id": "header", "title": "Header", "files": ["header.js", "shell.js", "layouts.css"],
+      "purpose": "The same header on every page: name, links, search, width, theme.",
+      "use": "window.site says once what stands in it; <site-header></site-header> in every page",
+      "rules": ["Every page of a website shows the same header. Slides and minimal pages have none.", "Where a choice has no effect, the switcher stays in its place and says why."]
+    },
+    {
+      "id": "newspaper-articles", "title": "Newspaper articles", "files": ["newspaper.js", "newspaper.css"],
+      "purpose": "Front page, section fronts and articles: nameplate, folio line, lead story, side column, columns, pull quote, notice.",
+      "use": "<html data-layout=\"newspaper\">, then startNewspaper({ issue: \"issue.json\" })",
+      "rules": ["One dominant story; everything else is clearly smaller.", "Several columns only where a whole column can be seen at once; on a phone one column in reading order.", "The text says its language; filler is marked as Latin."]
+    },
+    {
+      "id": "stacked-bars", "title": "Stacked bars", "files": ["charts.js", "newspaper.css"],
+      "purpose": "How a whole changes, and its parts with it. Up to four parts.",
+      "use": "<ui-bars src=\"data.json\"></ui-bars> or element.data = { title, summary, series, rows }",
+      "rules": ["Title, one sentence that says what is to be seen, and the data as a table.", "Parts differ by pattern, not only by colour.", "null is a missing value and is shown as missing; zero is zero."]
+    },
+    {
+      "id": "scorecard", "title": "Scorecard", "files": ["charts.js", "newspaper.css"],
+      "purpose": "A few numbers that stand for themselves.",
+      "use": "<ui-scores src=\"data.json\"></ui-scores> or element.data = { title, summary, scores }",
+      "rules": ["Each number says what it counts."]
+    },
+    {
+      "id": "ranked-table", "title": "Ranked table", "files": ["charts.js", "newspaper.css"],
+      "purpose": "Rows sorted by one column, the largest first.",
+      "use": "<ui-rank src=\"data.json\"></ui-rank> or element.data = { title, summary, by, columns, rows }",
+      "rules": ["Equal values share their place; a missing value has none."]
+    },
+    {
+      "id": "process", "title": "Process", "files": ["charts.js", "newspaper.css"],
+      "purpose": "Steps in their order, with ways back.",
+      "use": "<ui-process src=\"data.json\"></ui-process> or element.data = { title, summary, steps, arrows }",
+      "rules": ["Every way back says its reason."]
+    },
+    {
+      "id": "generated-picture", "title": "Generated picture", "files": ["art.js", "newspaper.css"],
+      "purpose": "Eight kinds of drawings from a word; the same word gives the same picture.",
+      "use": "<ui-art kind=\"engraving\" seed=\"word\" ratio=\"3/2\" alt=\"...\"></ui-art>",
+      "rules": ["A picture that means something has a description; without one it counts as decoration."]
+    },
+    {
+      "id": "layers", "title": "Layers", "files": ["records.js", "newspaper.css"],
+      "purpose": "Layers on top of each other, such as the years of an archive, each as thick as its number.",
+      "use": "<ui-strata src=\"data.json\"></ui-strata> or element.data = { title, summary, layers, omitted }",
+      "rules": ["The thickness is the number; labels stand beside the layers, never on them.", "What is left out is said in words."]
+    },
+    {
+      "id": "incident-timeline", "title": "Incident timeline", "files": ["records.js", "newspaper.css"],
+      "purpose": "What happened when: a scale with true distances, and the events in words.",
+      "use": "<ui-incident src=\"data.json\"></ui-incident> or element.data = { title, summary, events }",
+      "rules": ["Times stand in their order; an earlier time after a later one is refused."]
+    },
+    {
+      "id": "genealogy",
+      "title": "Genealogy",
+      "files": [
+        "artifacts.js",
+        "newspaper.css"
+      ],
+      "purpose": "Who descends from whom: one origin, its children, and their children.",
+      "use": "<ui-genealogy src=\"data.json\"></ui-genealogy> or element.data = { title, summary, origin: { name, years, note, ended, children } }",
+      "rules": [
+        "Each member has one parent.",
+        "What has ended is said in words."
+      ]
+    },
+    {
+      "id": "topology-map",
+      "title": "Topology map",
+      "files": [
+        "artifacts.js",
+        "newspaper.css"
+      ],
+      "purpose": "Zones, what stands in them, and what is connected with what.",
+      "use": "<ui-topology src=\"data.json\"></ui-topology> or element.data = { title, summary, zones, links }",
+      "rules": [
+        "Every link says what goes there.",
+        "The state is a kind of line and a word, never only a colour."
+      ]
+    },
+    {
+      "id": "market-report",
+      "title": "Market report",
+      "files": [
+        "artifacts.js",
+        "newspaper.css"
+      ],
+      "purpose": "Many values with their course, and one of them large.",
+      "use": "<ui-market src=\"data.json\"></ui-market> or element.data = { title, summary, unit, times, rows, large }",
+      "rules": [
+        "A missing value is a gap and never zero.",
+        "More and less have a sign and an arrow, not a colour."
+      ]
+    },
+    {
+      "id": "certificate",
+      "title": "Certificate",
+      "files": [
+        "newspaper.css"
+      ],
+      "purpose": "What was tried, by whom, when, and for what it does not hold.",
+      "use": "<article class=\"ui-certificate\"> with a heading, a <dl> and <p class=\"ui-certificate-limit\">",
+      "rules": [
+        "The limits stand on the certificate itself.",
+        "No seal and no signature that looks real."
+      ]
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript",
+      "files": [
+        "newspaper.css"
+      ],
+      "purpose": "Who said what, and when.",
+      "use": "<ol class=\"ui-transcript\"><li><p><time>03:17</time> <strong>Name</strong></p><p>...</p></li></ol>; data-kind is machine or gap",
+      "rules": [
+        "What was left out is marked as a gap.",
+        "A program is called a program."
+      ]
+    },
+    {
+      "id": "word-cloud",
+      "title": "Word cloud",
+      "files": [
+        "word-cloud.js",
+        "cloud.js",
+        "slide-parts.js",
+        "newspaper.css"
+      ],
+      "purpose": "Words as large as their weight, for an impression at one glance; on a page and on a slide.",
+      "use": "<ui-word-cloud src=\"words.json\"></ui-word-cloud> or element.data = { title, summary, unit, words: [{ text, weight, group, link }] }; countWords(text, { language }) makes the words; power, vertical, seed, words, least, most, spacing, shape, colour-by and colours can be set; on a slide data-steps=\"word\" or \"group\"",
+      "rules": [
+        "Not for comparing exact values: use a ranked table or bars.",
+        "The size follows from the weight by a power that can be set; some words are written upwards, the heaviest never.",
+        "Colour means nothing, unless colour-by says group or weight; there are at most four groups.",
+        "Words without room are counted and named."
+      ]
+    },
+    {
+      "id": "checklist", "title": "Checklist", "files": ["records.js", "newspaper.css"],
+      "purpose": "A card to work through: one asks and one answers, or read it, do it, tick it.",
+      "use": "<ui-checklist src=\"data.json\"></ui-checklist> or element.data = { title, summary, mode, items }",
+      "rules": ["A card of the kind read-do says when it is to be used.", "Ticks are not kept."]
+    },
+    {
+      "id": "photograph", "title": "Photograph", "files": ["press.css"],
+      "purpose": "Use it for: one moment that shows more than a sentence. Not for: decoration.",
+      "use": "<figure class=\"ui-photo\" style=\"--ratio: 3 / 2\"> with a picture and <figcaption><span>caption</span> <small>credit</small>",
+      "rules": ["Always a caption and a credit."]
+    },
+    {
+      "id": "photo-essay", "title": "Photo essay", "files": ["press.css"],
+      "purpose": "Use it for: a story told in pictures, in order. Not for: pictures to choose from.",
+      "use": "<ol class=\"ui-photo-essay\"> with <li class=\"ui-wide\">, <li class=\"ui-half\"> or <li>, each with a photograph",
+      "rules": ["The order is part of the story.", "It is not the gallery."]
+    },
+    {
+      "id": "infographic", "title": "Infographic", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: one question, answered with words and numbers. Not for: many exact values.",
+      "use": "<article class=\"ui-infographic\"> with sections, <p class=\"ui-big\"> and <ui-units value=\"7\" of=\"10\" label=\"...\">",
+      "rules": ["Every number also stands in words.", "Name the source."]
+    },
+    {
+      "id": "statistical-chart", "title": "Statistical chart", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: change, comparison, or how two things belong together. Not for: fewer than three values.",
+      "use": "<ui-plot src=\"data.json\"> with kind line, bar or scatter, x, y and series",
+      "rules": ["The axis of values begins at zero.", "A missing value is null and becomes a gap.", "At most three series."]
+    },
+    {
+      "id": "data-table", "title": "Data table", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: exact values to look up. Not for: seeing a trend.",
+      "use": "<ui-data-table src=\"data.json\"> with columns, rows and sum",
+      "rules": ["Numbers of a column have the same number of decimals."]
+    },
+    {
+      "id": "event-timeline", "title": "Event timeline", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: events in their order. Not for: how long something took.",
+      "use": "<ui-timeline src=\"data.json\" direction=\"across\">, data as the contract timeline/1",
+      "rules": ["Distances are equal, not true; for true distances use the incident timeline."]
+    },
+    {
+      "id": "fact-box", "title": "Fact box", "files": ["press.css"],
+      "purpose": "Use it for: a few facts beside a story. Not for: the story itself.",
+      "use": "<aside class=\"ui-fact-box\"> with a heading and a <dl>",
+      "rules": ["Only what the reader needs beside the story."]
+    },
+    {
+      "id": "pull-quote", "title": "Pull quote", "files": ["press.css"],
+      "purpose": "Use it for: one strong sentence from the text. Not for: words that are not in the text.",
+      "use": "<div class=\"ui-pulled\"> with paragraphs and <aside aria-hidden=\"true\">",
+      "rules": ["The sentence has to stand in the text, too."]
+    },
+    {
+      "id": "diagram", "title": "Diagram", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: parts that work together. Not for: steps in an order.",
+      "use": "<ui-diagram src=\"data.json\"> with parts on a grid (col, row) and links",
+      "rules": ["Connections run in a row or a column, and never through another part."]
+    },
+    {
+      "id": "classified-listing", "title": "Classified listing", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: one short offer. Not for: anything with a picture.",
+      "use": "<ui-classifieds src=\"data.json\"> with one group and one item",
+      "rules": ["The first word is the one people look for."]
+    },
+    {
+      "id": "classified-group", "title": "Classified group", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: many short offers of one kind. Not for: fewer than three.",
+      "use": "<ui-classifieds src=\"data.json\"> with groups and items",
+      "rules": ["An entry is never broken across columns."]
+    },
+    {
+      "id": "display-advertisement", "title": "Display advertisement", "files": ["press.css"],
+      "purpose": "Use it for: one paid message. Not for: news.",
+      "use": "<section class=\"ui-display-ad\" aria-label=\"Advertisement\"> with <p class=\"ui-ad-mark\">",
+      "rules": ["It always says \"Advertisement\"."]
+    },
+    {
+      "id": "public-notice", "title": "Public notice", "files": ["press.css"],
+      "purpose": "Use it for: an announcement that has to be complete. Not for: persuading.",
+      "use": "<section class=\"ui-public-notice\"> with a heading, text, points and <footer>",
+      "rules": ["Who announces it, and from when to when."]
+    },
+    {
+      "id": "directory", "title": "Directory", "files": ["press.js", "press.css"],
+      "purpose": "Use it for: finding a person by name. Not for: telling their story.",
+      "use": "<ui-directory src=\"data.json\"> with entries: name, what, place, contact",
+      "rules": ["In the order of the alphabet."]
+    },
+    {
+      "id": "house-advertisement", "title": "House advertisement", "files": ["press.css"],
+      "purpose": "Use it for: pointing to something of one’s own. Not for: paid messages.",
+      "use": "<section class=\"ui-display-ad\" data-house aria-label=\"From this paper\">",
+      "rules": ["It looks different from a paid advertisement."]
+    },
+    {
+      "id": "crossword", "title": "Crossword", "files": ["games.js", "puzzles.js", "press.css"],
+      "purpose": "Use it for: words and time. Not for: teaching facts.",
+      "use": "<ui-crossword src=\"data.json\"> with words: answer, clue, row, col, direction",
+      "rules": ["Every run of letters has to be one of the words; otherwise nothing is drawn."]
+    },
+    {
+      "id": "crossword-solution", "title": "Crossword solution", "files": ["games.js", "puzzles.js", "press.css"],
+      "purpose": "Use it for: checking the puzzle. Not for: the same page as the puzzle.",
+      "use": "<ui-crossword src=\"data.json\" solution>",
+      "rules": ["The same file as the puzzle, so that the shapes agree."]
+    },
+    {
+      "id": "sudoku", "title": "Sudoku", "files": ["games.js", "puzzles.js", "press.css"],
+      "purpose": "Use it for: numbers and time. Not for: calculating.",
+      "use": "<ui-sudoku src=\"data.json\"> with puzzle: 81 signs, a dot for an empty cell",
+      "rules": ["Refused unless there is exactly one solution."]
+    },
+    {
+      "id": "word-search", "title": "Word search", "files": ["games.js", "puzzles.js", "press.css"],
+      "purpose": "Use it for: learning how words are written. Not for: testing knowledge.",
+      "use": "<ui-word-search src=\"data.json\"> with letters and words",
+      "rules": ["Every word stands there exactly once."]
+    },
+    {
+      "id": "comic-strip", "title": "Comic strip", "files": ["games.js", "press.css"],
+      "purpose": "Use it for: a small story. Not for: explaining something exactly.",
+      "use": "<ui-comic src=\"data.json\"> with frames: alt, caption, figures (shape, mood, says)",
+      "rules": ["What is said is text."]
+    },
+    {
+      "id": "cartoon", "title": "Cartoon", "files": ["games.js", "press.css"],
+      "purpose": "Use it for: one thought. Not for: more than one thought.",
+      "use": "<ui-comic src=\"data.json\"> with one frame",
+      "rules": ["One thought."]
+    },
+    {
+      "id": "quiz", "title": "Quiz", "files": ["games.js", "press.css"],
+      "purpose": "Use it for: learning with an answer at once. Not for: grades.",
+      "use": "<ui-quiz src=\"data.json\">, data as the contract assessment/1",
+      "rules": ["Every answer says why.", "Nothing is sent or kept."]
+    },
+    {
+      "id": "horoscope", "title": "Horoscope", "files": ["games.js", "press.css"],
+      "purpose": "Use it for: twelve equal short texts. Not for: advice.",
+      "use": "<ui-horoscope src=\"data.json\"> with twelve entries: sign, from, to, text",
+      "rules": ["Exactly twelve."]
+    },
+    {
+      "id": "filter-expression", "title": "Filter expression", "files": ["filter.js", "view.js", "contracts.js", "filter.css", "views.css"],
+      "purpose": "Use it for: many records with known fields, when people look for combinations. Not for: a few entries, or when words alone are enough; then use ui-search.",
+      "use": "<ui-filter-box id=\"box\" src=\"records.json\" param=\"filter\"> and <ui-filter-table for=\"box\">, data as the contract records/1 (contracts/records.schema.json)",
+      "rules": ["Say which fields exist, and with which operators.", "A wrong expression is explained, and the last right result stays.", "Give examples to click, one for each ability.", "The expression stands in the address, so that it can be linked; use one name per page."]
+    },
+    {
+      "id": "dictionary", "title": "Dictionary", "files": ["views.js", "view.js", "contracts.js", "views.css"],
+      "purpose": "Use it for: terms that people have to look up. Not for: running text that explains one thing.",
+      "use": "<ui-dictionary src=\"data.json\">, data as the contract dictionary/1 (contracts/dictionary.schema.json)",
+      "rules": ["Every term has one definition.", "Related terms have to exist."]
+    },
+    {
+      "id": "definition-slide", "title": "Definition slide", "files": ["definition.js", "frames.js", "slides.js", "view.js", "contracts.js", "definition.css", "frames.css", "slides.css"],
+      "purpose": "Use it for: one term that everybody in the room has to understand in the same way. Not for: many terms; then use the dictionary.",
+      "use": "<ui-definition src=\"terms.json\" term=\"id\">, data as the contract definitions/1 (contracts/definitions.schema.json)",
+      "rules": ["Quote word for word, and mark a cut with [...].", "A quotation without its source, its address and the day it was read is refused.", "Own words are called own words.", "One term per slide. What does not fit is refused, never made smaller.", "Text never stands on a picture, only on an area of the ground colour."]
+    },
+    {
+      "id": "comparison", "title": "Comparison", "files": ["slide-pictures.js", "slide-parts.js", "slide-pictures.css"],
+      "purpose": "Use it for: before and after, when the same place looks different. Not for: two pictures that show different things; put them side by side.",
+      "use": "<ui-two-pictures before=\"Before\" after=\"After\"> with two <img> that have a width and a height; on a slide with data-steps",
+      "rules": ["Both pictures have the same shape.", "Name both sides; the names are always visible.", "While the border has the focus, the arrow keys move it and do not turn the slide."]
+    },
+    {
+      "id": "process-diagram",
+      "title": "Process diagram",
+      "files": [
+        "process-diagram.js",
+        "diagram.js",
+        "charts.js",
+        "slide-parts.js",
+        "diagram.css"
+      ],
+      "purpose": "Use it for: a process that was drawn in another program and saved as a BPMN 2.0 file. Not for: drawing or running a process.",
+      "use": "<ui-process-diagram src=\"process.bpmn\">, with choose for a file of the visitor; on a slide with data-steps",
+      "rules": [
+        "The places are those of the file; nothing is arranged anew.",
+        "What has no sign here is a labelled box and is named below the picture.",
+        "A file without coordinates becomes a list, and the page says so.",
+        "Nothing is executed, loaded from elsewhere or sent."
+      ]
+    },
+    {
+      "id": "decision-table",
+      "title": "Decision table",
+      "files": [
+        "decision.js",
+        "process-diagram.js",
+        "diagram.js",
+        "charts.js",
+        "diagram.css"
+      ],
+      "purpose": "Use it for: rules that were written in another program and saved as a DMN file. Not for: working out a result.",
+      "use": "<ui-decision src=\"decision.dmn\">, with choose for a file of the visitor, or decision=\"id\" for a single table",
+      "rules": [
+        "The way a rule is chosen is said in words, above the table.",
+        "Conditions and expressions are shown as the file has them; nothing is calculated.",
+        "A wide table scrolls by itself, not the page."
+      ]
+    },
+    {
+      "id": "package-catalogue", "title": "Package catalogue", "files": ["views.js", "view.js", "filter.js", "contracts.js", "views.css", "filter.css"],
+      "purpose": "Use it for: many things with versions, licences and tags. Not for: fewer than ten things.",
+      "use": "<ui-catalog src=\"data.json\">, data as the contract catalog/1 (contracts/catalog.schema.json)",
+      "rules": ["The view does not know the source; an adapter of adapters.js makes the data.", "What is not known is called so, and never zero."]
+    },
+    {
+      "id": "dependency-graph", "title": "Dependency graph", "files": ["views.js", "view.js", "contracts.js", "views.css"],
+      "purpose": "Use it for: what needs what. Not for: more than 60 things; then it shows the table.",
+      "use": "<ui-graph src=\"data.json\">, data as the contract graph/1 (contracts/graph.schema.json)",
+      "rules": ["A circle is said in words."]
+    },
+    {
+      "id": "git-graph", "title": "Git graph", "files": ["commits.js", "lanes.js", "commits.css", "filter.js", "filter.css", "view.js", "contracts.js", "util.js"],
+      "purpose": "Use it for: how a history came to its present state, with branches and merges. Not for: who did how much, or a list of changes for readers.",
+      "use": "<ui-commits src=\"commits.json\" param=\"commit\" filter-param=\"filter\">, data as the contract commits/1 (contracts/commits.schema.json)",
+      "rules": ["A branch stays in its lane, and a free lane is used again.", "No line runs through the dot of another commit.", "What does not fit the filter becomes quiet; it is never removed, because the lines would lead nowhere.", "Lanes in solarized-blue, solarized-magenta, solarized-violet and the quiet text colour; never solarized-orange. Branches are named, so nobody needs the colours."]
+    },
+    {
+      "id": "entries-of-a-tracker", "title": "Entries of a tracker", "files": ["views.js", "view.js", "filter.js", "contracts.js", "views.css", "filter.css"],
+      "purpose": "Use it for: entries with a state, by day or by state. Not for: a story with three events; use the timeline.",
+      "use": "<ui-tracker src=\"data.json\">, data as the contract timeline/1 (contracts/timeline.schema.json)",
+      "rules": ["Timeline and board show the same entries."]
+    },
+    {
+      "id": "code-explorer", "title": "Code explorer", "files": ["views.js", "view.js", "contracts.js", "views.css"],
+      "purpose": "Use it for: reading a program and what was found in it. Not for: a few lines of code; use ui-code.",
+      "use": "<ui-code-explorer src=\"data.json\">, data as the contract code/1 (contracts/code.schema.json)",
+      "rules": ["Every finding says its severity as a word."]
+    },
+    {
+      "id": "file-changes", "title": "File changes", "files": ["views.js", "view.js", "contracts.js", "views.css"],
+      "purpose": "Use it for: two states of the same text. Not for: two different things; use the feature comparison.",
+      "use": "<ui-comparison src=\"data.json\">, data as the contract comparison/1 (contracts/comparison.schema.json)",
+      "rules": ["Plus and minus stand there as signs; colour only repeats them."]
+    },
+    {
+      "id": "step-by-step", "title": "Step by step", "files": ["views.js", "view.js", "contracts.js", "views.css"],
+      "purpose": "Use it for: what a procedure does with real values. Not for: a process between people; use the process.",
+      "use": "<ui-trace src=\"data.json\">, data as the contract trace/1 (contracts/trace.schema.json)",
+      "rules": ["The steps are recorded, not imagined."]
+    },
+    {
+      "id": "assessment", "title": "Assessment", "files": ["games.js", "contracts.js", "press.css"],
+      "purpose": "Use it for: questions with points. Not for: grades that count; nothing is sent or kept.",
+      "use": "For questions in a text file (GIFT), one at a time and with feedback: <ui-quiz src=\"questions.gift\" label=\"...\" summary=\"...\">, for practice and not for exams, because the answers are in the file. With points: <ui-quiz src=\"data.json\">, data as the contract assessment/1 (contracts/assessment.schema.json)",
+      "rules": ["An answer in own words is never judged by the page."]
+    },
+    {
+      "id": "native-windows", "title": "Native windows", "files": [],
+      "purpose": "Says which of the two panel layouts applies inside another program.",
+      "use": "data-layout=\"studio-panel\" inside UiPath Studio, data-layout=\"editor-panel\" inside VS Code",
+      "rules": ["The host decides, not the taste.", "Neither has a header or a footer of a website, a theme switcher, a width switcher, or the typefaces of the brand.", "Load the stylesheet and the script of the layout and nothing else; an extension carries copies."]
+    },
+    {
+      "id": "panel-in-uipath-studio", "title": "Panel in UiPath Studio", "files": ["studio-panel.js", "studio-panel.css", "util.js"],
+      "purpose": "A narrow panel inside UiPath Studio, with the bar of the brand, a failed read, messages and a status line.",
+      "use": "<html data-layout=\"studio-panel\" data-scheme=\"light\"> with <studio-panel heading=\"...\" version=\"...\" supports=\"...\"> as the only thing in the body",
+      "rules": ["White text on solarized-orange; solarized-base3 only for large bold text.", "Only a failed read has the strip; a partly read one is a result.", "Version and supported versions are never cut.", "One column; text breaks and is never cut, except in the bar and the status line, where a tooltip has the rest.", "Text has 13 pixels, nothing fewer than 12, and buttons at least 24."]
+    },
+    {
+      "id": "sidebar-tree", "title": "Sidebar tree", "files": ["editor-panel.js", "editor-panel.css", "editor-records.js", "filter.js", "contracts.js", "view.js", "util.js"],
+      "purpose": "A view for VS Code with a filter, a tree, and the details of the chosen entry below it.",
+      "use": "<html data-layout=\"sidebar-tree\"> with <editor-records form=\"tree\">; data as the contract records/1, with a field that names the entry above",
+      "rules": ["It follows from the size of the view, never from its place.", "Rows choose; they are no buttons. At most three actions in a row.", "Keep the state: editor-state gives it, view.state takes it back.", "Not when the tree of the editor itself will do."]
+    },
+    {
+      "id": "sidebar-list", "title": "Sidebar list", "files": ["editor-panel.js", "editor-panel.css", "editor-records.js", "filter.js", "contracts.js", "view.js", "util.js"],
+      "purpose": "A view for VS Code with a filter, the number of entries, and two lines for each.",
+      "use": "<html data-layout=\"sidebar-list\"> with <editor-records form=\"list\">; data as the contract records/1",
+      "rules": ["The first line is the name, the second says where.", "Not for problems in files when the list of the editor will do."]
+    },
+    {
+      "id": "panel-table", "title": "Panel table", "files": ["editor-panel.js", "editor-panel.css", "editor-records.js", "filter.js", "contracts.js", "view.js", "util.js"],
+      "purpose": "A view for VS Code with a filter, a dense table, and the details to its right.",
+      "use": "<html data-layout=\"panel-table\"> with <editor-records form=\"table\" columns=\"...\">; data as the contract records/1",
+      "rules": ["Below 400 pixels the table becomes a list with two lines.", "At 77 pixels of height the filter and the rows are left.", "Nothing that must always be seen: the panel is often closed."]
+    },
+    {
+      "id": "editor-report", "title": "Editor report", "files": ["editor-panel.js", "editor-panel.css", "editor-records.js", "filter.js", "contracts.js", "view.js", "util.js"],
+      "purpose": "A text about a whole project in an editor of VS Code, with links back to the code.",
+      "use": "<html data-layout=\"editor-report\"> with <editor-report icon=\"icon.svg\">; data as the contract project/1",
+      "rules": ["One sentence, the facts, what was found, then the details.", "Every place in the code is a link with file and line.", "The icon beside the title is the one place for the brand."]
+    },
+    {
+      "id": "view-in-vs-code", "title": "View in VS Code", "files": ["editor-panel.js", "editor-panel.css", "editor-records.js", "filter.js", "contracts.js", "view.js", "util.js"],
+      "purpose": "One program as rows, tree and source, inside VS Code.",
+      "use": "<html data-layout=\"editor-panel\"> with <editor-view>; data as the contract program/1",
+      "rules": ["Native before branded: no brand bar, no colour and no typeface of its own, only variables of the editor.", "Rows and lines at the left instead of nested boxes; nothing stands side by side, and no arrows join the steps.", "Selection, filter and folding stay when the view changes.", "Content is never cut; it scrolls.", "A state is a word, and never a colour alone."]
+    }
+  ]
+}

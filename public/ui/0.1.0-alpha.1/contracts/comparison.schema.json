@@ -1,0 +1,106 @@
+{
+  "$id": "https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/comparison.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "comparison",
+  "description": "Two states of the same files. A line begins with a space, a plus or a minus.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "title",
+    "before",
+    "after",
+    "files"
+  ],
+  "properties": {
+    "contract": {
+      "const": "comparison/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "before": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "state",
+          "hunks"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "state": {
+            "enum": [
+              "added",
+              "changed",
+              "removed",
+              "renamed"
+            ]
+          },
+          "hunks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "oldStart",
+                "newStart",
+                "lines"
+              ],
+              "properties": {
+                "oldStart": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "newStart": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "heading": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[ +-]"
+                  },
+                  "minItems": 1,
+                  "maxItems": 20000
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    }
+  }
+}

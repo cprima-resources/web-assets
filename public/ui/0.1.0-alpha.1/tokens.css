@@ -1,0 +1,53 @@
+/* Design tokens beside the colours: typefaces, sizes and distances every layout and pattern uses. A website changes them in
+ * its own stylesheet, on :root. What a colour is used for are the --theme-* names of theme.css; the 16 colours of
+ * Solarized are --solarized-* there. */
+:root {
+  --ui-space-xs: .25rem;
+  --ui-space-s: .5rem;
+  --ui-space-m: 1rem;
+  --ui-space-l: 1.5rem;
+  --ui-space-xl: 2.5rem;
+
+  /* The small letters of the brand typefaces are low (0.43 of the size), so the sizes are larger than usual. */
+  --ui-text-s: 1rem;
+  --ui-text-m: 1.0625rem;
+  --ui-text-read: 1.1875rem;
+  --ui-text-l: 1.35rem;
+  --ui-text-xl: 1.6rem;
+  --ui-text-2xl: 2.6rem;
+  /* Behind each typeface: what stands in while it loads, and for letters it does not have, such as Armenian. */
+  --ui-font-text: "Linux Libertine", Charter, Georgia, Cambria, Sylfaen, "Noto Serif Armenian", serif;
+  --ui-font-heading: "Linux Biolinum", system-ui, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Armenian", sans-serif;
+  --ui-font-control: var(--ui-font-heading);
+  --ui-font-code: "Noto Sans Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --ui-line: 1px solid var(--theme-border);
+  --ui-radius-s: .35rem;
+  --ui-radius-m: .5rem;
+  --ui-focus: 3px solid var(--theme-accent);
+
+  --ui-header-height: 4rem;
+  --ui-sidebar-width: 17rem;
+  --ui-aside-width: 15rem;
+
+  /* How wide the content may be; the visitor chooses (width.js). Running text is never wider than --ui-read. */
+  --ui-width-narrow: 42rem;
+  --ui-width-standard: 70rem;
+  --ui-width-wide: 96rem;
+  --ui-width-full: 100%;
+  --ui-width: var(--ui-width-standard);
+  --ui-read: 44rem;
+  /* The distance from the edge of the window to the content, for the parts that run over the full width: header, main and
+     footer of a page. Use it as padding-inline; all three then begin and end at the same two lines. */
+  --ui-gutter: 1.25rem;
+  --ui-edge: var(--ui-gutter);
+
+  /* The four domains. Always together with their words. */
+  --ui-domain-app: var(--solarized-yellow);
+  --ui-domain-biz: var(--solarized-blue);
+  --ui-domain-dat: var(--solarized-red);
+  --ui-domain-tec: var(--solarized-green);
+}
+[data-width="narrow"] { --ui-width: var(--ui-width-narrow); }
+[data-width="wide"] { --ui-width: var(--ui-width-wide); }
+[data-width="full"] { --ui-width: var(--ui-width-full); }

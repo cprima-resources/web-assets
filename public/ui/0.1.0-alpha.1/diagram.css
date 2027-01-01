@@ -1,0 +1,57 @@
+/* Processes and decisions from files. All colours are those of the theme. Needs tokens.css and views.css. */
+:is(ui-process-diagram, ui-decision) { display: block; min-width: 0; }
+.ui-diagram { position: relative; }
+.ui-diagram-bar { display: flex; gap: .25rem; margin-bottom: .5rem; }
+.ui-diagram-place { max-height: 34rem; overflow: auto; border: var(--ui-line); border-radius: var(--ui-radius-m); background: var(--theme-ground); }
+.ui-diagram-place svg { display: block; margin: 0 auto; max-width: none; }
+.ui-diagram-place text { fill: var(--theme-text); stroke: none; font-family: var(--ui-font-control); font-size: 13px; }
+.ui-diagram-notes { margin: .75rem 0; color: var(--theme-quiet); }
+.ui-diagram-list { margin: .75rem 0; }
+
+.ui-diagram .ui-shape { fill: var(--theme-ground); stroke: var(--theme-text); stroke-width: 1.5; }
+.ui-diagram .ui-shape-line { fill: none; stroke: var(--theme-text); stroke-width: 1.2; }
+.ui-diagram .ui-shape-strong { stroke-width: 3.5; }
+.ui-diagram .ui-shape-dashed { stroke-dasharray: 5 3; }
+.ui-diagram .ui-shape-dotted { stroke-dasharray: 2 3; }
+.ui-diagram .ui-shape-mixed { stroke: var(--theme-quiet); stroke-dasharray: 9 4 2 4; }
+.ui-diagram .ui-pool { fill: none; }
+.ui-diagram .ui-holder { pointer-events: visiblePainted; }
+.ui-diagram .ui-sign { fill: none; stroke: var(--theme-text); stroke-width: 1.3; stroke-linejoin: round; }
+.ui-diagram .ui-sign-full { fill: var(--theme-text); }
+/* The flap of a filled envelope is a line in the colour of the ground. */
+.ui-diagram .ui-sign-message.ui-sign-full { stroke: var(--theme-ground); }
+.ui-diagram .ui-sign-thick { stroke-width: 3; }
+.ui-diagram .ui-line { fill: none; stroke: var(--theme-text); stroke-width: 1.5; stroke-linejoin: round; }
+.ui-diagram .ui-line-message { stroke-dasharray: 8 4; }
+.ui-diagram .ui-line-note { stroke: var(--theme-quiet); stroke-dasharray: 2 4; }
+.ui-diagram .ui-arrow-full { fill: var(--theme-text); stroke: none; }
+.ui-diagram .ui-arrow-open { fill: none; stroke: var(--theme-text); stroke-width: 1.5; }
+.ui-diagram .ui-part { outline: none; cursor: pointer; }
+.ui-diagram .ui-part[data-chosen] > :is(.ui-shape, .ui-shape-line) { stroke: var(--theme-accent); stroke-width: 4; }
+.ui-diagram .ui-line-group[data-chosen] .ui-line { stroke: var(--theme-accent); stroke-width: 3; }
+.ui-diagram .ui-line-group[data-chosen] .ui-arrow-full { fill: var(--theme-accent); }
+.ui-diagram :is(.ui-line-group text, .ui-beside) { paint-order: stroke; stroke: var(--theme-ground); stroke-width: 4px; }
+
+/* Walking along the flow: what is still to come is quiet, but can be read. */
+.ui-diagram[data-walking] .ui-part:not(.ui-holder, [data-walked]) > :is(.ui-shape, .ui-shape-line, .ui-sign) { stroke: var(--theme-border); }
+.ui-diagram[data-walking] .ui-line-group:not([data-walked]) .ui-line { stroke: var(--theme-border); }
+.ui-diagram[data-walking] .ui-line-group:not([data-walked]) .ui-arrow-full { fill: var(--theme-border); }
+.ui-diagram[data-walking] :is(.ui-part:not(.ui-holder, [data-walked]), .ui-line-group:not([data-walked])) text { fill: var(--theme-quiet); }
+
+.ui-rules { margin: 2rem 0 0; scroll-margin-top: 5rem; }
+.ui-rules h4 { margin: 0 0 .5rem; }
+.ui-rules h4 small { color: var(--theme-quiet); font-weight: 400; }
+.ui-rules p { margin: .25rem 0 .5rem; }
+.ui-policy small { color: var(--theme-quiet); }
+.ui-decision-table :is(th, td) { vertical-align: top; }
+.ui-decision-table thead th small { display: inline; color: inherit; font-weight: 400; }
+.ui-decision-table thead th small.ui-allowed { display: block; }
+.ui-decision-table [data-kind="output"] { background: var(--theme-surface); }
+.ui-decision-table :is(td, th)[data-kind="output"]:not([data-kind="output"] + [data-kind="output"]) { border-left: 3px solid var(--theme-brand); }
+.ui-decision-table code, .ui-rule code { background: none; padding: 0; }
+.ui-rule { margin: .5rem 0; padding: .75rem 1rem; overflow-x: auto; border: var(--ui-line); border-radius: var(--ui-radius-s); background: var(--theme-surface); white-space: pre-wrap; }
+.ui-context { margin: .5rem 0; }
+.ui-context > div { display: grid; grid-template-columns: minmax(8rem, 1fr) 4fr; gap: .25rem 1rem; padding: .35rem 0; border-top: var(--ui-line); }
+.ui-context dt { font-weight: 700; }
+.ui-context dd { margin: 0; min-width: 0; }
+@media print { .ui-diagram-bar, .ui-diagram-choose { display: none; } .ui-diagram-place { max-height: none; overflow: visible; border: 0; } .ui-diagram-place svg { max-width: 100%; height: auto !important; } }

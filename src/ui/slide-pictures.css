@@ -1,0 +1,34 @@
+/* Two pictures in one place, and a picture with its own marks. A picture is shown whole, in its own shape. Needs tokens.css
+ * and patterns.css. Slides: slides.css. */
+ui-two-pictures, ui-marked-picture { display: block; }
+.ui-two-stage { position: relative; width: 100%; margin: 0 auto; }
+.ui-two-stage > wa-comparison { display: block; width: 100%; aspect-ratio: var(--ratio); }
+.ui-two-stage > wa-comparison > img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; object-fit: contain; }
+.ui-two-name { position: absolute; bottom: 0; padding: .25rem .9rem; background: var(--theme-ground); color: var(--theme-text); font-family: var(--ui-font-control); font-weight: 700; pointer-events: none; }
+.ui-two-name[data-side="before"] { left: 0; }
+.ui-two-name[data-side="after"] { right: 0; }
+.ui-two-name[hidden] { display: none; }
+:is(.ui-two-note, .ui-marked-note) { margin: .5rem 0 0; color: var(--theme-quiet); }
+.ui-side-by-side { display: none; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.ui-side-by-side figure { margin: 0; }
+.ui-side-by-side img { display: block; width: 100%; height: auto; margin: 0; }
+.ui-side-by-side figcaption { margin-top: .5rem; color: var(--theme-text); font-weight: 700; }
+
+ui-marked-picture[data-state="drawn"] { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+ui-marked-picture > img { display: block; max-width: 100%; height: auto; }
+.ui-marked-words { margin: 0; padding: 0 0 0 1.5em; }
+.ui-marked-words li { margin: 0 0 .75rem; }
+.ui-marked-words li[data-now] { font-weight: 700; }
+ui-marked-picture [data-away] { visibility: hidden; }
+.ui-mark-number circle { fill: var(--theme-text); stroke: var(--theme-ground); stroke-width: 3; }
+.ui-mark-number text { fill: var(--theme-ground); font-family: var(--ui-font-control); font-weight: 700; }
+@container (max-width: 34rem) { ui-marked-picture[data-state="drawn"] { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { ui-marked-picture[data-state="drawn"] { grid-template-columns: minmax(0, 1fr); } }
+
+@media print {
+  .ui-two-stage { display: none; }
+  .ui-side-by-side { display: grid; }
+  ui-marked-picture [data-away] { visibility: visible; }
+}
+html.reveal-print .ui-two-stage { display: none; }
+html.reveal-print .ui-side-by-side { display: grid; }

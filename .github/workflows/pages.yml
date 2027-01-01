@@ -1,5 +1,6 @@
 name: Check and publish
 
+# This repository goes first. The workflow of pages-template tests both together, and waits until the version it needs is published here.
 on:
   push:
     branches: [exploration]
@@ -7,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: pages
@@ -15,10 +17,33 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - run: python3 tests/check.py "$(command -v google-chrome)"
+        with:
+          fetch-depth: 0
+      - name: Published folders are unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch exploration --status success --limit 1 --json headSha --jq '.[0].headSha')"
+          node tests/frozen.mjs "$base"
+      - name: What is in the repository is what the source gives
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code -- public/ui
+          test -z "$(git status --porcelain -- public/ui)"
+      - name: Tests without a browser
+        run: |
+          node tests/contracts.mjs
+          node tests/lanes.mjs
+          node tests/cloud.mjs
+          node tests/footer.mjs
+          node tests/versions.mjs
+          pipx run tests/footer.py
+      - name: The start page
+        run: python3 tests/check.py "$(command -v google-chrome)"
 
   publish:
     needs: check

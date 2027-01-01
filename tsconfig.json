@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitOverride": true,
+    "declaration": true,
+    "newLine": "lf",
+    "rootDir": "src/ui",
+    "paths": {
+      "@cpmf/filter": ["./public/packages/filter/0.1.1-alpha.1/index.d.ts"],
+      "@cpmf/gift": ["./public/packages/gift/0.1.0-alpha.1/index.d.ts"]
+    }
+  },
+  "include": ["src/ui"]
+}

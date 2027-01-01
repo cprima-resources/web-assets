@@ -1,0 +1,233 @@
+/* The layouts editor-panel, editor-report, sidebar-tree, sidebar-list and panel-table: web views inside VS Code. Load this file and editor-panel.js, and nothing else.
+
+   Native before branded: it has no bar of the brand, no typeface of its own and no colours of its own. Every colour is a
+   variable of the editor (--vscode-...), chosen because of what it means; the grey after the comma only helps where the
+   editor does not name one. It sets no background for the page. There is no width switcher: the editor decides the width.
+
+   Rows instead of boxes: what belongs to a step stands below it, behind a line at the left. Nothing stands beside each
+   other, no arrows join the steps, and content is never cut: it runs on to the right and the view scrolls. */
+:is([data-layout="editor-panel"], [data-layout="editor-report"], [data-layout="sidebar-tree"], [data-layout="sidebar-list"], [data-layout="panel-table"]), :is([data-layout="editor-panel"], [data-layout="editor-report"], [data-layout="sidebar-tree"], [data-layout="sidebar-list"], [data-layout="panel-table"]) body { height: 100%; margin: 0; }
+:is([data-layout="editor-panel"], [data-layout="editor-report"], [data-layout="sidebar-tree"], [data-layout="sidebar-list"], [data-layout="panel-table"]) body { color: var(--vscode-foreground, CanvasText); padding: 0; font: var(--vscode-font-size, 13px)/1.5 var(--vscode-font-family, system-ui, sans-serif); }
+:is([data-layout="editor-panel"], [data-layout="editor-report"], [data-layout="sidebar-tree"], [data-layout="sidebar-list"], [data-layout="panel-table"]) * { box-sizing: border-box; }
+:is([data-layout="editor-panel"], [data-layout="editor-report"], [data-layout="sidebar-tree"], [data-layout="sidebar-list"], [data-layout="panel-table"]) [hidden] { display: none !important; }
+:is([data-layout="editor-panel"], [data-layout="editor-report"], [data-layout="sidebar-tree"], [data-layout="sidebar-list"], [data-layout="panel-table"]) :focus-visible { outline: 1px solid var(--vscode-focusBorder, currentcolor); outline-offset: -1px; }
+
+editor-view { display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+editor-view > * { flex: none; min-width: 0; }
+
+/* ---- the bar of the viewer: what is always there and concerns the whole view ---- */
+editor-view .editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 8px; border-bottom: 1px solid var(--vscode-editorWidget-border, rgba(128, 128, 128, .35)); background: var(--vscode-editorWidget-background, rgba(128, 128, 128, .12)); color: var(--vscode-editorWidget-foreground, inherit); }
+editor-view .editor-modes { display: flex; flex: none; }
+editor-view button { min-width: 24px; min-height: 24px; padding: 1px 8px; border: 1px solid var(--vscode-contrastBorder, transparent); border-radius: 2px; background: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, .2)); color: var(--vscode-button-secondaryForeground, inherit); font: inherit; cursor: pointer; }
+editor-view button:hover { background: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, .3)); }
+editor-view .editor-modes button { border-radius: 0; }
+editor-view button[aria-pressed="true"] { border-color: var(--vscode-focusBorder, currentcolor); background: var(--vscode-button-background, rgba(128, 128, 128, .4)); color: var(--vscode-button-foreground, inherit); text-decoration: underline; }
+editor-view input { min-width: 0; min-height: 24px; padding: 1px 6px; border: 1px solid var(--vscode-input-border, rgba(128, 128, 128, .6)); border-radius: 2px; background: var(--vscode-input-background, transparent); color: var(--vscode-input-foreground, inherit); font: inherit; }
+editor-view input::placeholder { color: var(--vscode-input-placeholderForeground, inherit); opacity: 1; }
+editor-view .editor-filter { flex: 1 1 8rem; }
+editor-view .editor-filter[data-active] { border-color: var(--vscode-focusBorder, currentcolor); }
+editor-view .editor-count { flex: none; }
+
+/* ---- the three views of one program ---- */
+editor-view .editor-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+editor-view .editor-rows { width: max-content; min-width: 100%; padding-bottom: 45vh; } /* the last step can be scrolled to the middle */
+editor-view .editor-document { position: sticky; left: 0; display: flex; align-items: center; gap: 8px; width: 100cqw; max-width: 100%; min-height: 28px; padding: 2px 8px; background: var(--vscode-sideBarSectionHeader-background, rgba(128, 128, 128, .12)); color: var(--vscode-sideBarSectionHeader-foreground, inherit); }
+editor-view .editor-document strong { flex: none; }
+editor-view .editor-document span { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--vscode-descriptionForeground, inherit); text-overflow: ellipsis; white-space: nowrap; } /* the folder is the one thing that may give way */
+editor-view .editor-document button { flex: none; }
+editor-view .editor-line { margin: 0; padding: 8px; color: var(--vscode-descriptionForeground, inherit); }
+editor-view .editor-fault { margin: 8px; padding: 4px 8px; border-left: 3px solid var(--vscode-errorForeground, currentcolor); overflow-wrap: anywhere; }
+
+editor-view .editor-head { display: flex; align-items: baseline; gap: 6px; padding: 1px 8px 1px 2px; white-space: nowrap; }
+editor-view .editor-head:hover { background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, .12)); color: var(--vscode-list-hoverForeground, inherit); }
+editor-view [role="treeitem"] { outline: none; }
+editor-view [role="treeitem"]:focus-visible > .editor-head { outline: 1px solid var(--vscode-focusBorder, currentcolor); outline-offset: -1px; }
+editor-view [aria-selected="true"] > .editor-head, editor-view .editor-source [data-selected] { background: var(--vscode-list-activeSelectionBackground, rgba(128, 128, 128, .35)); color: var(--vscode-list-activeSelectionForeground, inherit); }
+editor-view [aria-selected="true"] > .editor-head .editor-kind { color: inherit; }
+editor-view .editor-fold { flex: none; width: 16px; text-align: center; cursor: pointer; user-select: none; }
+editor-view .editor-fold:empty { cursor: default; }
+editor-view .editor-kind, editor-view .editor-caption { color: var(--vscode-descriptionForeground, inherit); font-size: 12px; }
+editor-view .editor-below { padding-left: 24px; }
+editor-view .editor-note { max-width: 60ch; max-height: 9em; margin: 2px 0; padding: 2px 8px; overflow: auto; border-left: 3px solid var(--vscode-editorInfo-foreground, currentcolor); white-space: pre-wrap; }
+editor-view .editor-value { padding-right: 8px; font-family: var(--vscode-editor-font-family, monospace); font-size: 12px; white-space: pre; }
+editor-view .editor-value i { color: var(--vscode-descriptionForeground, inherit); font-style: normal; }
+editor-view .editor-caption { padding-top: 2px; }
+/* The line at the left, as the editor draws it in its own trees. */
+editor-view .editor-body [role="group"] { margin-left: 9px; padding-left: 8px; border-left: 1px solid var(--vscode-tree-indentGuidesStroke, rgba(128, 128, 128, .5)); }
+/* Another file, shown in place: a band with its name, a line of its own, and indentation that starts again. */
+editor-view .editor-frame[aria-selected="false"] > .editor-head { background: var(--vscode-sideBarSectionHeader-background, rgba(128, 128, 128, .12)); }
+editor-view .editor-body .editor-frame > [role="group"] { margin-left: 0; border-left: 2px solid var(--vscode-charts-purple, currentcolor); }
+editor-view .editor-state { font-size: 12px; font-weight: 600; }
+editor-view .editor-state[data-state="missing"] { color: var(--vscode-errorForeground, inherit); }
+editor-view .editor-state:is([data-state="circle"], [data-state="unknown"]) { color: var(--vscode-editorWarning-foreground, inherit); }
+editor-view [aria-selected="true"] > .editor-head .editor-state { color: inherit; }
+/* With a filter: what was found is whole; what only leads to it is a quiet line. */
+editor-view [data-context] > .editor-head strong { color: var(--vscode-descriptionForeground, inherit); font-weight: 400; }
+
+editor-view .editor-tree { font-family: var(--vscode-editor-font-family, monospace); font-size: 12px; }
+editor-view .editor-tree strong { font-weight: 400; }
+editor-view .editor-source { padding: 0 8px; font-family: var(--vscode-editor-font-family, monospace); font-size: 12px; white-space: pre; }
+editor-view .editor-source > div { min-height: 1.5em; }
+editor-view .editor-source [data-hit] { text-decoration: underline; text-decoration-color: var(--vscode-focusBorder, currentcolor); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+editor-view dialog { width: min(32rem, calc(100vw - 16px)); max-height: 70vh; margin: 40px auto auto; padding: 8px; border: 1px solid var(--vscode-focusBorder, currentcolor); background: var(--vscode-editorWidget-background, Canvas); color: var(--vscode-editorWidget-foreground, inherit); }
+editor-view dialog input { width: 100%; }
+editor-view dialog ul { max-height: 45vh; margin: 8px 0 0; padding: 0; overflow: auto; list-style: none; }
+editor-view dialog li { display: flex; align-items: baseline; gap: 8px; padding: 3px 6px; cursor: pointer; }
+editor-view dialog li span { min-width: 0; overflow: hidden; color: var(--vscode-descriptionForeground, inherit); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+editor-view dialog li[aria-selected="true"], editor-view dialog li[aria-selected="true"] span { background: var(--vscode-list-activeSelectionBackground, rgba(128, 128, 128, .35)); color: var(--vscode-list-activeSelectionForeground, inherit); }
+
+/* ---- the report about a whole project: a text with headings, and a graph that looks like the viewer ---- */
+editor-report { display: block; padding: 12px 16px 45vh; }
+editor-report h1 { margin: 0 0 2px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+editor-report h2 { margin: 20px 0 6px; color: var(--vscode-descriptionForeground, inherit); font-size: 13px; font-weight: 600; }
+editor-report p { max-width: 70ch; margin: 0 0 8px; color: var(--vscode-descriptionForeground, inherit); }
+editor-report .editor-version { padding: 1px 7px; border-radius: 9px; background: var(--vscode-badge-background, rgba(128, 128, 128, .3)); color: var(--vscode-badge-foreground, inherit); font-size: 12px; font-weight: 400; }
+editor-report dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; }
+editor-report dt { color: var(--vscode-descriptionForeground, inherit); }
+editor-report dd { margin: 0; overflow-wrap: anywhere; }
+editor-report .editor-wide { overflow: auto; }
+editor-report table { border-collapse: collapse; }
+editor-report :is(th, td) { padding: 1px 14px 1px 0; font-weight: 400; text-align: left; white-space: nowrap; }
+editor-report thead th { color: var(--vscode-descriptionForeground, inherit); }
+editor-report td, editor-report .editor-calls { font-family: var(--vscode-editor-font-family, monospace); font-size: 12px; }
+editor-report ul { margin: 0; padding: 0; list-style: none; }
+editor-report .editor-calls { width: max-content; min-width: 100%; }
+editor-report .editor-calls ul { margin-left: 9px; padding-left: 8px; border-left: 1px solid var(--vscode-tree-indentGuidesStroke, rgba(128, 128, 128, .5)); }
+editor-report :is(.editor-calls, .editor-findings) button { min-height: 24px; padding: 1px 3px; border: 0; background: none; color: var(--vscode-textLink-foreground, LinkText); font: inherit; text-decoration: underline; cursor: pointer; }
+editor-report :is(.editor-calls, .editor-findings) button:hover { background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, .12)); }
+editor-report .editor-calls li > span:first-child { display: inline-block; min-height: 24px; padding: 3px; }
+editor-report .editor-state { margin-left: 6px; font-weight: 600; }
+editor-report .editor-state[data-state="missing"] { color: var(--vscode-errorForeground, inherit); }
+editor-report .editor-state:is([data-state="circle"], [data-state="unknown"]) { color: var(--vscode-editorWarning-foreground, inherit); }
+editor-report .editor-fault { padding: 4px 8px; border-left: 3px solid var(--vscode-errorForeground, currentcolor); color: inherit; overflow-wrap: anywhere; }
+editor-report .editor-findings li { padding: 2px 0; overflow-wrap: anywhere; }
+editor-report .editor-findings strong { font-weight: 600; }
+editor-report .editor-findings strong[data-severity="error"] { color: var(--vscode-errorForeground, inherit); }
+editor-report .editor-findings strong[data-severity="warning"] { color: var(--vscode-editorWarning-foreground, inherit); }
+editor-report .editor-findings :is(button, code) { font-family: var(--vscode-editor-font-family, monospace); font-size: 12px; text-align: start; }
+editor-report .editor-findings code { color: var(--vscode-descriptionForeground, inherit); }
+editor-report h1 img { vertical-align: -4px; }
+editor-report { container-type: inline-size; }
+@container (max-width: 399px) {
+  editor-report .editor-calls { width: auto; }
+  editor-report .editor-calls :is(button, span) { overflow-wrap: anywhere; text-align: start; white-space: normal; }
+  editor-report :is(th, td) { overflow-wrap: anywhere; white-space: normal; }
+  editor-report dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  editor-report dd { margin-bottom: 4px; }
+}
+
+/* ---- many entries: sidebar-tree, sidebar-list, panel-table. The view is its own measure: 170 pixels wide or 1000, 77 high
+   or 800. It never asks where it stands. A row is 22 pixels high in the tree and 24 in the table, as in the editor itself. ---- */
+editor-records { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; min-width: 0; container: records / size; }
+editor-records .records-head { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2px 6px; padding: 2px 8px 4px; border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border, var(--vscode-editorWidget-border, rgba(128, 128, 128, .35))); }
+editor-records h1 { margin: 0; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+editor-records .records-actions { display: flex; grid-column: 3; grid-row: 1; }
+editor-records :is(ui-filter-box, .ui-filter) { display: contents; }
+ui-commits .ui-filter { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 2px 8px 4px; }
+ui-commits .ui-filter-line { flex: 1 1 auto; }
+:is(editor-records, ui-commits) .ui-filter > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:is(editor-records, ui-commits) .ui-filter-line { display: flex; grid-column: 1 / -1; grid-row: 2; gap: 4px; min-width: 0; max-width: 700px; }
+:is(editor-records, ui-commits) .ui-filter-line input { flex: 1 1 auto; width: 100%; min-width: 0; height: 24px; padding: 1px 6px; border: 1px solid var(--vscode-input-border, rgba(128, 128, 128, .6)); border-radius: 2px; background: var(--vscode-input-background, transparent); color: var(--vscode-input-foreground, inherit); font: inherit; }
+:is(editor-records, ui-commits) .ui-filter-line input::placeholder { color: var(--vscode-input-placeholderForeground, inherit); opacity: 1; }
+:is(editor-records, ui-commits) .ui-filter-line input[aria-invalid="true"] { border-color: var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground, currentcolor)); }
+:is(editor-records, ui-commits) .ui-filter-line button { flex: none; height: 24px; padding: 1px 6px; border: 1px solid var(--vscode-contrastBorder, transparent); border-radius: 2px; background: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, .2)); color: var(--vscode-button-secondaryForeground, inherit); font: inherit; cursor: pointer; }
+:is(editor-records, ui-commits) .ui-filter-line button:disabled { display: none; }
+:is(editor-records, ui-commits) .ui-view-state { grid-column: 2; grid-row: 1; margin: 0; color: var(--vscode-descriptionForeground, inherit); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The message lies over the rows, as it does in the fields of the editor, so that nothing moves while somebody types. */
+:is(editor-records, ui-commits) .ui-filter-error { position: absolute; top: 100%; right: 8px; left: 8px; margin: -3px 0 0; padding: 3px 6px; border: 1px solid var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground, currentcolor)); background: var(--vscode-editorWidget-background, Canvas); color: var(--vscode-editorWidget-foreground, inherit); font-size: 12px; overflow-wrap: anywhere; }
+editor-records .records-icon { display: grid; place-items: center; width: 22px; height: 22px; margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; cursor: pointer; }
+editor-records .records-icon:hover { background: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, .25)); }
+
+editor-records .records-body { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+editor-records .records-list { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden auto; }
+editor-records[form="tree"] .records-list, editor-records[form="table"] .records-list { flex: 0 1 var(--share, 50%); }
+editor-records .records-divider { flex: none; height: 5px; border-top: 1px solid var(--vscode-editorWidget-border, rgba(128, 128, 128, .35)); cursor: row-resize; touch-action: none; }
+editor-records .records-divider:is(:hover, :focus-visible) { background: var(--vscode-sash-hoverBorder, var(--vscode-focusBorder, currentcolor)); }
+editor-records .records-details { flex: 1 1 0; min-width: 0; min-height: 0; padding: 4px 8px 8px; overflow: hidden auto; overflow-wrap: anywhere; }
+.records-details h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.records-details p { margin: 0 0 6px; }
+.records-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 10px; margin: 0 0 8px; }
+.records-details dt, .records-quiet { color: var(--vscode-descriptionForeground, inherit); }
+.records-details dd { margin: 0; }
+
+editor-records [data-id] { position: relative; display: flex; align-items: center; min-width: 0; outline: none; cursor: pointer; }
+editor-records [data-id] > [role="gridcell"]:not(.records-row-actions) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+editor-records [data-id]:hover { background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, .12)); color: var(--vscode-list-hoverForeground, inherit); }
+editor-records [data-id][aria-selected="true"] { background: var(--vscode-list-activeSelectionBackground, rgba(128, 128, 128, .35)); color: var(--vscode-list-activeSelectionForeground, inherit); outline: 1px dotted var(--vscode-contrastActiveBorder, transparent); outline-offset: -1px; }
+editor-records [data-id]:focus-visible { outline: 1px solid var(--vscode-focusBorder, currentcolor); outline-offset: -1px; }
+editor-records :is(.records-note, [data-leading] .records-name) { color: var(--vscode-descriptionForeground, inherit); }
+editor-records [data-id][aria-selected="true"] :is(.records-note, .records-name, [role="gridcell"]) { color: inherit; }
+/* The actions of a row lie over its end, in the colour of the row, and are there for the pointer and for the keyboard. */
+.records-row-actions { position: absolute; top: 0; right: 2px; display: none; background: var(--vscode-editorWidget-background, Canvas); color: var(--vscode-editorWidget-foreground, inherit); }
+editor-records [data-id]:is(:hover, :focus, :focus-within) > .records-row-actions { display: flex; }
+
+[data-form="tree"] [data-id] { gap: 4px; height: 22px; padding-left: calc(4px + var(--level, 0) * 8px); padding-right: 8px; background-image: repeating-linear-gradient(to right, transparent 0 7px, var(--vscode-tree-indentGuidesStroke, rgba(128, 128, 128, .5)) 7px 8px); background-position: 4px 0; background-repeat: no-repeat; background-size: calc(var(--level, 0) * 8px) 100%; }
+.records-fold { flex: none; width: 16px; text-align: center; user-select: none; }
+[data-form="tree"] .records-name { flex: 0 1 auto; }
+[data-form="tree"] .records-note { flex: 1 10 0; font-size: 12px; }
+
+[data-form="list"] [data-id] { flex-direction: column; align-items: stretch; justify-content: center; height: 44px; padding: 0 8px; }
+[data-form="list"] .records-name { line-height: 20px; }
+[data-form="list"] .records-note { font-size: 12px; line-height: 18px; }
+
+[data-form="table"] :is(.records-columns, [data-id]) { display: grid; grid-template-columns: var(--columns, repeat(auto-fit, minmax(0, 1fr))); gap: 0 10px; height: 24px; padding: 0 8px; }
+.records-columns { position: sticky; z-index: 1; top: 0; align-items: center; background: var(--vscode-editorWidget-background, Canvas); color: var(--vscode-editorWidget-foreground, inherit); }
+.records-columns > div { min-width: 0; }
+.records-columns button { width: 100%; height: 24px; margin: 0; padding: 0; overflow: hidden; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: start; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+
+/* ---- what the size changes ---- */
+@container records (min-width: 560px) {
+  editor-records[form="table"] .records-body { flex-direction: row; }
+  editor-records[form="table"] .records-divider { width: 5px; height: auto; border-top: 0; border-left: 1px solid var(--vscode-editorWidget-border, rgba(128, 128, 128, .35)); cursor: col-resize; }
+}
+@container records (min-width: 400px) and (max-height: 260px) {
+  editor-records[form="tree"] .records-body { flex-direction: row; }
+  editor-records[form="tree"] .records-divider { width: 5px; height: auto; border-top: 0; border-left: 1px solid var(--vscode-editorWidget-border, rgba(128, 128, 128, .35)); cursor: col-resize; }
+}
+/* Narrow: no columns. The first field is the first line, and the others follow in the second. */
+@container records (max-width: 399px) {
+  .records-columns { display: none !important; }
+  [data-form="table"] [data-id] { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0 8px; height: 44px; overflow: hidden; }
+  [data-form="table"] [data-id][aria-selected="false"] > [role="gridcell"]:not(:first-child, .records-row-actions) { color: var(--vscode-descriptionForeground, inherit); }
+  [data-form="table"] [data-id] > [role="gridcell"]:not(.records-row-actions) { flex: 0 1 auto; max-width: 45%; font-size: 12px; line-height: 18px; }
+  [data-form="table"] [data-id] > [role="gridcell"]:first-child { flex: 1 0 100%; max-width: none; font-size: inherit; line-height: 20px; }
+}
+/* Low and narrow: there is no room for details; Enter opens the entry in the editor. */
+@container records (max-width: 399px) and (max-height: 260px) {
+  editor-records :is(.records-divider, .records-details) { display: none; }
+  editor-records:is([form="tree"], [form="table"]) .records-list { flex: 1 1 0; }
+}
+@container records (max-width: 559px) and (max-height: 260px) {
+  editor-records[form="table"] :is(.records-divider, .records-details) { display: none; }
+  editor-records[form="table"] .records-list { flex: 1 1 0; }
+}
+/* As low as the panel can be: the field moves into the title row, in the place of the title. */
+@container records (max-height: 170px) {
+  editor-records .records-head { grid-template-columns: minmax(0, 1fr) auto auto; padding-block: 1px; }
+  editor-records .records-head:has(.ui-filter-line) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :is(editor-records, ui-commits) .ui-filter-line { grid-column: 1; grid-row: 1; }
+}
+@container records (max-width: 299px) and (max-height: 170px) { :is(editor-records, ui-commits) .ui-view-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@container records (max-height: 110px) { .records-columns { display: none !important; } }
+
+/* ---- nothing to show yet ---- */
+.records-body > .records-alone { flex: 1 1 0; min-height: 0; overflow: hidden auto; }
+.records-alone { padding: 10px 12px; }
+.records-alone p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.records-error p { padding-left: 8px; border-left: 3px solid var(--vscode-errorForeground, currentcolor); }
+.records-main { max-width: 100%; min-height: 26px; margin: 0; padding: 2px 12px; border: 1px solid var(--vscode-contrastBorder, transparent); border-radius: 2px; background: var(--vscode-button-background, rgba(128, 128, 128, .4)); color: var(--vscode-button-foreground, inherit); font: inherit; cursor: pointer; }
+.records-main:hover { text-decoration: underline; }
+.records-link { display: block; min-height: 24px; margin: 4px 0 0; padding: 2px 0; border: 0; background: none; color: var(--vscode-textLink-foreground, LinkText); font: inherit; text-align: start; text-decoration: underline; cursor: pointer; }
+.records-running { position: absolute; top: 0; left: 0; width: 30%; height: 2px; background: var(--vscode-progressBar-background, var(--vscode-focusBorder, currentcolor)); animation: records-running 2s linear infinite; }
+@keyframes records-running { from { left: -30%; } to { left: 100%; } }
+.records-body, editor-report { position: relative; }
+.records-body:has(> .records-loading) { overflow: hidden; }
+.records-menu { inset: auto; min-width: 10rem; max-width: 100vw; margin: 0; padding: 4px 0; border: 1px solid var(--vscode-menu-border, var(--vscode-editorWidget-border, currentcolor)); background: var(--vscode-menu-background, var(--vscode-editorWidget-background, Canvas)); color: var(--vscode-menu-foreground, var(--vscode-editorWidget-foreground, inherit)); }
+.records-menu button { display: block; width: 100%; min-height: 24px; margin: 0; padding: 2px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.records-menu button:is(:hover, :focus) { background: var(--vscode-menu-selectionBackground, var(--vscode-list-activeSelectionBackground, rgba(128, 128, 128, .35))); color: var(--vscode-menu-selectionForeground, var(--vscode-list-activeSelectionForeground, inherit)); }
+
+/* The editor says on <body> what the reader has asked for. */
+.vscode-reduce-motion .records-running { left: 0; width: 100%; animation: none; }
+@media (prefers-reduced-motion: reduce) { .records-running { left: 0; width: 100%; animation: none; } }
+.vscode-using-screen-reader .records-row-actions { display: flex; }

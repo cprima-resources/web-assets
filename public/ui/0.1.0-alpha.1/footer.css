@@ -1,0 +1,37 @@
+/* The footers. No orange: that is reserved for the header. Not fixed: below the content on a long page, at the lower
+   edge of the window on a short one (the layouts see to that). */
+/* A sidebar that stays in view while the page scrolls would otherwise lie over the footer. */
+[data-region="footer"] { position: relative; z-index: 5; box-sizing: border-box; border-top: 1px solid var(--theme-border); background: var(--theme-surface); color: var(--theme-text); }
+[data-region="footer"] > site-footer { padding: 1.5rem var(--ui-edge) 1rem; }
+
+site-footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.25rem 2.5rem; color: var(--theme-text); font-family: var(--ui-font-control); font-size: var(--ui-text-s); }
+site-footer a { color: var(--theme-accent); }
+site-footer :is(h2, h3, h4) { margin: 0 0 .5rem; color: inherit; font: 700 1.1rem var(--ui-font-control); }
+site-footer ul { margin: 0; padding: 0; list-style: none; }
+site-footer li { max-width: none; margin: 0 0 .35rem; }
+site-footer p { max-width: var(--ui-read); margin: 0; }
+site-footer > :not(section) { grid-column: 1 / -1; }
+site-footer .ui-footer-line { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; max-width: none; padding-top: .75rem; border-top: 1px solid var(--theme-border); }
+[data-not-set] { border-bottom: 2px dashed currentcolor; font-weight: 700; }
+
+/* On a wide screen the owner stands at the left edge and the versions at the right one. */
+@media (min-width: 900px) {
+  site-footer:is([data-variant="technical"], [data-variant="extended"]) .ui-footer-line { justify-content: space-between; }
+}
+
+/* One line: for redirects, and for slides. */
+site-footer:is([data-variant="minimal"], [data-variant="attribution"]) { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; padding-block: .75rem; }
+site-footer:is([data-variant="minimal"], [data-variant="attribution"]) .ui-footer-line { padding: 0; border: 0; }
+site-footer[data-variant="minimal"] :is(h2, h3, h4) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+site-footer[data-variant="minimal"] ul { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
+site-footer[data-variant="minimal"] li { margin: 0; }
+
+@media print { site-footer { font-size: 9pt; } }
+
+/* Two files and what they make, beside each other where there is room. */
+.ui-footer-files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; align-items: start; }
+.ui-footer-files > section { min-width: 0; margin: 0; }
+.ui-footer-files h3 { margin: 0; }
+.ui-footer-files p { margin: 0 0 .5rem; }
+.ui-footer-files pre { max-height: 30rem; overflow: auto; }
+.ui-footer-files site-footer { padding: 1rem; border: 1px solid var(--theme-border); background: var(--theme-surface); }
