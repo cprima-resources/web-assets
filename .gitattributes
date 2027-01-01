@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Files of others stay exactly as published.
+public/fontawesome/** -text
+public/webawesome/** -text

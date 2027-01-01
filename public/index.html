@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web-assets</title>
+<script src="theme/0.1.0/theme.js"></script>
+<link rel="stylesheet" href="webawesome/3.16.0/styles/webawesome.css">
+<link rel="stylesheet" href="fontawesome/7.3.1/css/all.min.css">
+<link rel="stylesheet" href="theme/0.1.0/theme.css">
+<link rel="stylesheet" href="theme/0.1.0/fontawesome.css">
+<link rel="stylesheet" href="theme/0.1.0/webawesome.css">
+<script type="module" src="theme/0.1.0/components.js"></script>
+<style>
+  /* An own theme, as any website can add one. */
+  [data-theme="example"] {
+    color-scheme: light;
+    --theme-ground: #ffffff; --theme-surface: #f0f2f4; --theme-border: #9aa5ae; --theme-text: #1b2227; --theme-quiet: #55616a;
+    --theme-accent: #7a2e8f; --theme-success: #256b34; --theme-warning: #7a5600; --theme-danger: #a92a22;
+    --theme-brand: #7a2e8f; --theme-on-brand: #ffffff;
+  }
+  header { padding: .75rem 1.25rem; background: var(--theme-brand); color: var(--theme-on-brand); }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1rem 0; }
+  pre { overflow-x: auto; padding: 1rem; background: var(--theme-surface); color: var(--theme-text); }
+</style>
+</head>
+<body>
+<script>themes.add({ id: "example", label: "Example of an own theme", scheme: "light" });</script>
+<header>web-assets</header>
+<main>
+  <h1>web-assets</h1>
+  <p>Shared stylesheets, scripts and icons, one folder per version. A published version does not change.</p>
+  <theme-switcher></theme-switcher>
+  <h2>Icons</h2>
+  <div class="row">
+    <i class="fa-solid fa-house icon-accent" aria-hidden="true"></i>
+    <i class="fa-solid fa-circle-check icon-success" aria-hidden="true"></i>
+    <i class="fa-solid fa-triangle-exclamation icon-warning" aria-hidden="true"></i>
+    <i class="fa-solid fa-circle-xmark icon-danger" aria-hidden="true"></i>
+    <i class="fa-brands fa-github icon-quiet" aria-hidden="true"></i>
+  </div>
+  <h2>Components</h2>
+  <div class="row">
+    <wa-button variant="brand">Main</wa-button>
+    <wa-button variant="success">Good</wa-button>
+    <wa-button variant="warning">Careful</wa-button>
+    <wa-button variant="danger">Remove</wa-button>
+    <wa-button variant="neutral" appearance="outlined"><wa-icon slot="start" name="gear"></wa-icon>Settings</wa-button>
+  </div>
+  <wa-callout variant="brand"><wa-icon slot="icon" name="circle-info"></wa-icon>Components and icons use the colours of the theme.</wa-callout>
+</main>
+</body>
+</html>

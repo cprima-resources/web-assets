@@ -1,0 +1,13 @@
+/* Font Awesome follows the theme. Works with the free files here and with a Pro kit.
+ * Icons keep the colour of the text around them unless one of these classes is set. */
+:root {
+  --fa-primary-color: var(--theme-accent);
+  --fa-secondary-color: var(--theme-quiet);
+  --fa-secondary-opacity: 1;
+}
+
+.icon-accent { color: var(--theme-accent); }
+.icon-quiet { color: var(--theme-quiet); }
+.icon-success { color: var(--theme-success); }
+.icon-warning { color: var(--theme-warning); }
+.icon-danger { color: var(--theme-danger); }

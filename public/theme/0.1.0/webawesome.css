@@ -1,0 +1,63 @@
+/* Web Awesome follows the theme. Load it after webawesome.css.
+ * The library keeps its colours in cascade layers; these rules are in none and therefore win.
+ * ":root:root" also wins over the library's wa-light and wa-dark classes, which the switcher sets. */
+:root:root {
+  --wa-color-surface-default: var(--theme-ground);
+  --wa-color-surface-raised: var(--theme-ground);
+  --wa-color-surface-lowered: var(--theme-surface);
+  --wa-color-surface-border: var(--theme-border);
+  --wa-color-text-normal: var(--theme-text);
+  --wa-color-text-quiet: var(--theme-quiet);
+  --wa-color-text-link: var(--theme-accent);
+  --wa-color-focus: var(--theme-accent);
+
+  --wa-color-brand-fill-quiet: color-mix(in oklab, var(--theme-accent) 10%, var(--theme-ground));
+  --wa-color-brand-fill-normal: color-mix(in oklab, var(--theme-accent) 20%, var(--theme-ground));
+  --wa-color-brand-fill-loud: var(--theme-accent);
+  --wa-color-brand-border-quiet: color-mix(in oklab, var(--theme-accent) 30%, var(--theme-ground));
+  --wa-color-brand-border-normal: color-mix(in oklab, var(--theme-accent) 50%, var(--theme-ground));
+  --wa-color-brand-border-loud: var(--theme-accent);
+  --wa-color-brand-on-quiet: color-mix(in oklab, var(--theme-accent) 70%, var(--theme-text));
+  --wa-color-brand-on-normal: color-mix(in oklab, var(--theme-accent) 50%, var(--theme-text));
+  --wa-color-brand-on-loud: var(--theme-ground);
+
+  --wa-color-success-fill-quiet: color-mix(in oklab, var(--theme-success) 10%, var(--theme-ground));
+  --wa-color-success-fill-normal: color-mix(in oklab, var(--theme-success) 20%, var(--theme-ground));
+  --wa-color-success-fill-loud: var(--theme-success);
+  --wa-color-success-border-quiet: color-mix(in oklab, var(--theme-success) 30%, var(--theme-ground));
+  --wa-color-success-border-normal: color-mix(in oklab, var(--theme-success) 50%, var(--theme-ground));
+  --wa-color-success-border-loud: var(--theme-success);
+  --wa-color-success-on-quiet: color-mix(in oklab, var(--theme-success) 70%, var(--theme-text));
+  --wa-color-success-on-normal: color-mix(in oklab, var(--theme-success) 50%, var(--theme-text));
+  --wa-color-success-on-loud: var(--theme-ground);
+
+  --wa-color-warning-fill-quiet: color-mix(in oklab, var(--theme-warning) 10%, var(--theme-ground));
+  --wa-color-warning-fill-normal: color-mix(in oklab, var(--theme-warning) 20%, var(--theme-ground));
+  --wa-color-warning-fill-loud: var(--theme-warning);
+  --wa-color-warning-border-quiet: color-mix(in oklab, var(--theme-warning) 30%, var(--theme-ground));
+  --wa-color-warning-border-normal: color-mix(in oklab, var(--theme-warning) 50%, var(--theme-ground));
+  --wa-color-warning-border-loud: var(--theme-warning);
+  --wa-color-warning-on-quiet: color-mix(in oklab, var(--theme-warning) 70%, var(--theme-text));
+  --wa-color-warning-on-normal: color-mix(in oklab, var(--theme-warning) 50%, var(--theme-text));
+  --wa-color-warning-on-loud: var(--theme-ground);
+
+  --wa-color-danger-fill-quiet: color-mix(in oklab, var(--theme-danger) 10%, var(--theme-ground));
+  --wa-color-danger-fill-normal: color-mix(in oklab, var(--theme-danger) 20%, var(--theme-ground));
+  --wa-color-danger-fill-loud: var(--theme-danger);
+  --wa-color-danger-border-quiet: color-mix(in oklab, var(--theme-danger) 30%, var(--theme-ground));
+  --wa-color-danger-border-normal: color-mix(in oklab, var(--theme-danger) 50%, var(--theme-ground));
+  --wa-color-danger-border-loud: var(--theme-danger);
+  --wa-color-danger-on-quiet: color-mix(in oklab, var(--theme-danger) 70%, var(--theme-text));
+  --wa-color-danger-on-normal: color-mix(in oklab, var(--theme-danger) 50%, var(--theme-text));
+  --wa-color-danger-on-loud: var(--theme-ground);
+
+  --wa-color-neutral-fill-quiet: color-mix(in oklab, var(--theme-quiet) 10%, var(--theme-ground));
+  --wa-color-neutral-fill-normal: color-mix(in oklab, var(--theme-quiet) 20%, var(--theme-ground));
+  --wa-color-neutral-fill-loud: var(--theme-quiet);
+  --wa-color-neutral-border-quiet: color-mix(in oklab, var(--theme-quiet) 30%, var(--theme-ground));
+  --wa-color-neutral-border-normal: color-mix(in oklab, var(--theme-quiet) 50%, var(--theme-ground));
+  --wa-color-neutral-border-loud: var(--theme-quiet);
+  --wa-color-neutral-on-quiet: color-mix(in oklab, var(--theme-quiet) 70%, var(--theme-text));
+  --wa-color-neutral-on-normal: color-mix(in oklab, var(--theme-quiet) 50%, var(--theme-text));
+  --wa-color-neutral-on-loud: var(--theme-ground);
+}

@@ -1,0 +1,85 @@
+/* Themes: one set of names (--theme-*) with one set of values per theme.
+ * Pages, icons and components use the names only, so a theme can be changed while the page is open.
+ *
+ * A website's own theme is a block of its own with the same names:
+ *   [data-theme="mine"] { color-scheme: light; --theme-ground: ...; ... }
+ *
+ * The 16 Solarized colours are by Ethan Schoonover (MIT licence, see LICENSE-solarized.txt). The text tones marked
+ * "own" are not part of them: the original accents are too faint for text.
+ */
+:root {
+  --solarized-base03: #002b36;
+  --solarized-base02: #073642;
+  --solarized-base01: #586e75;
+  --solarized-base00: #657b83;
+  --solarized-base0: #839496;
+  --solarized-base1: #93a1a1;
+  --solarized-base2: #eee8d5;
+  --solarized-base3: #fdf6e3;
+  --solarized-yellow: #b58900;
+  --solarized-orange: #cb4b16;
+  --solarized-red: #dc322f;
+  --solarized-magenta: #d33682;
+  --solarized-violet: #6c71c4;
+  --solarized-blue: #268bd2;
+  --solarized-cyan: #2aa198;
+  --solarized-green: #859900;
+}
+
+:root,
+[data-theme="solarized-light"] {
+  color-scheme: light;
+  --theme-ground: #fdf6e3;
+  --theme-surface: #eee8d5;
+  --theme-border: #93a1a1;
+  --theme-text: #073642;
+  --theme-quiet: #50656c; /* own */
+  --theme-accent: #19608f; /* own */
+  --theme-success: #5a6800; /* own */
+  --theme-warning: #7c5e00; /* own */
+  --theme-danger: #b3211f; /* own */
+  --theme-brand: #cb4b16; /* Solarized orange, for page headers */
+  --theme-on-brand: #ffffff;
+}
+
+[data-theme="solarized-dark"] {
+  color-scheme: dark;
+  --theme-ground: #002b36;
+  --theme-surface: #073642;
+  --theme-border: #586e75;
+  --theme-text: #eee8d5;
+  --theme-quiet: #93a1a1;
+  --theme-accent: #4fa8e8; /* own */
+  --theme-success: #9db414; /* own */
+  --theme-warning: #cfa11a; /* own */
+  --theme-danger: #f0846a; /* own */
+  --theme-brand: #cb4b16; /* Solarized orange, for page headers */
+  --theme-on-brand: #ffffff;
+}
+
+/* The same dark values for a page whose script did not run: the device decides. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --theme-ground: #002b36;
+    --theme-surface: #073642;
+    --theme-border: #586e75;
+    --theme-text: #eee8d5;
+    --theme-quiet: #93a1a1;
+    --theme-accent: #4fa8e8;
+    --theme-success: #9db414;
+    --theme-warning: #cfa11a;
+    --theme-danger: #f0846a;
+    --theme-brand: #cb4b16; /* Solarized orange, for page headers */
+    --theme-on-brand: #ffffff;
+  }
+}
+
+body {
+  background-color: var(--theme-ground);
+  color: var(--theme-text);
+}
+
+a:where(:not([class])) {
+  color: var(--theme-accent);
+}
