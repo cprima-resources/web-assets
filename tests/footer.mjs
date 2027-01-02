@@ -41,13 +41,14 @@ assert.deepEqual(["https://a.example/x", "http://a.example", "//a.example", "/a"
 // Variants: the page, then the layout, then the usual one.
 assert.deepEqual([variantOf(small, "presentation"), variantOf(small, "webpage"), variantOf(small, "presentation", { variant: "minimal" }), variantOf(small, "constructor")], ["attribution", "technical", "minimal", "technical"]);
 
-// The real default: complete, without claims about a repository or a licence, and with its legal links open.
+// The real default: complete, without claims about a repository or a licence, and with an address for every legal link.
 const real = readFooter(json("../public/site/footer.json"));
 assert.deepEqual(real.problems, []);
 assert.equal(real.footer.repository ?? real.footer.license, undefined);
 assert.equal(footerGaps(real.footer).declare.length, 2);
 const html = footerHtml(real.footer, "technical", { version: "1" });
-for (const words of ["© 2027 <a href=\"https://cprima.net/\">cprima</a>", "Impressum: not set yet", "web-assets 1", "Shared assets"]) assert.ok(html.includes(words), words);
+for (const words of ["© 2027 <a href=\"https://cprima.net/\">cprima</a>", ...["contact", "impressum", "privacy"].map((page) => `href="https://www.cprima.net/${page}"`), "web-assets 1", "Shared assets"]) assert.ok(html.includes(words), words);
+assert.ok(!html.includes("not set yet"));
 assert.ok(!html.includes("Source repository"));
 for (const broken of [null, [], {}, { schemaVersion: 2 }, { schemaVersion: 1, groups: {} }]) assert.throws(() => readFooter(broken));
 console.log(`${json("footer-cases.json").length} changes, and the default footer`);

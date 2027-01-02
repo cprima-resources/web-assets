@@ -24,9 +24,9 @@
     "information": {
       "label": "Information",
       "links": {
-        "contact": { "label": "Contact" },
-        "impressum": { "label": "Impressum" },
-        "privacy": { "label": "Privacy" }
+        "contact": { "label": "Contact", "href": "https://www.cprima.net/contact" },
+        "impressum": { "label": "Impressum", "href": "https://www.cprima.net/impressum" },
+        "privacy": { "label": "Privacy", "href": "https://www.cprima.net/privacy" }
       }
     }
   },
